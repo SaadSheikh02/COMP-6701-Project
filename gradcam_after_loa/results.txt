@@ -1,0 +1,15 @@
+checkpoint: checkpoints_model5_train_per_class_500_after_loa/discriminator_3000.pt
+widths: [128]
+images: 100 real + 100 fake (validation split, seed 42)
+
+Accuracy on this sample: real 76.00% | fake 85.00% | overall 80.50%
+
+Occlusion test (mask top 20% pixels with mean colour):
+  no occlusion         : accuracy 80.50% | mean P(true class) 0.7660
+  mask Grad-CAM region : accuracy 50.00% | mean P(true class) 0.5094
+  mask random region   : accuracy 54.50% | mean P(true class) 0.5550
+  -> if Grad-CAM masking hurts much more than random masking, the highlighted regions really matter.
+Real images – evidence for REAL: #49(0.7133), #1633(0.5435), #1734(0.4030), #980(0.3818), #2034(0.3645), #947(0.3595), #671(0.3316), #1808(0.3244), #456(0.3110), #572(0.2881)
+Real images – evidence for FAKE: #1148(0.7147), #1232(0.5095), #1672(0.3303), #1408(0.3251), #1204(0.3245), #1454(0.3237), #1713(0.3059), #1170(0.2921), #1483(0.2870), #1975(0.2836)
+Fake images – evidence for REAL: #49(0.7528), #1734(0.5317), #1633(0.4790), #2034(0.3664), #947(0.3405), #456(0.3195), #671(0.2915), #1281(0.2736), #980(0.2508), #156(0.2369)
+Fake images – evidence for FAKE: #1148(0.7973), #1232(0.6514), #1204(0.5351), #1672(0.5291), #1713(0.4797), #1408(0.4479), #1170(0.4223), #1168(0.3631), #1483(0.3587), #1975(0.3294)
