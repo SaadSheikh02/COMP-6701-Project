@@ -1,0 +1,27 @@
+{
+  "samples": 4000,
+  "models": 6,
+  "embeddings": 12,
+  "tSNE_backbone_perplexities": [
+    15.0,
+    30.0,
+    50.0
+  ],
+  "tSNE_backbone_seeds": [
+    42,
+    123
+  ],
+  "backbone_prePCA_components": 50,
+  "backbone_prePCA_training_variance": 0.7460219601501077,
+  "backbone_trustworthiness_range": [
+    0.9195797729618164,
+    0.9290687306501548
+  ],
+  "tSNE_fit_seconds": 183.7610092087416,
+  "two_PC_explained_training_variance": 0.2185996747211676,
+  "reconstruction_mean_MSE": 0.0425233910619191,
+  "reconstruction_mean_L2": 9.150620586200096,
+  "test_data_accessed": false,
+  "no_tSNE_boundary": true,
+  "actual_PCA_slice_not_surrogate": true
+}

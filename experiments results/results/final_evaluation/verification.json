@@ -1,0 +1,20 @@
+{
+  "protocol_immutable": true,
+  "all_model_source_and_checkpoint_hashes_valid": true,
+  "ablation_preregistration_unchanged": true,
+  "test_samples": 20000,
+  "prediction_rows": 60000,
+  "all_metrics_recomputed": true,
+  "all_bootstrap_CIs_recomputed": true,
+  "paired_contrasts_McNemar_Holm_and_relative_error_reductions_recomputed": true,
+  "inference_cache_checksums_valid": true,
+  "actual_test_feature_CPU_head_replay": true,
+  "strict_unseen_sensitivity_n": 19998,
+  "publication_plots_300dpi_PDF": true,
+  "model_D_not_fabricated": true,
+  "scientific_ablation_results_pending": true,
+  "unit_tests_passed": 5,
+  "approved_budget_process_group_timeout_tested": true,
+  "primary_numeric_tables_unchanged_after_interpretation": true,
+  "publication_figure_pairs": 4
+}

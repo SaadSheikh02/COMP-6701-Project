@@ -1,0 +1,15 @@
+project_root: /content/project
+data_root: dataset/real_vs_fake/real-vs-fake
+cache_root: /content/drive/MyDrive/COMP6701/ablation_cache
+output_root: /content/drive/MyDrive/COMP6701/ablation
+seeds:
+- 42
+- 123
+- 2026
+train_per_class: 500
+valid_per_class: 2000
+steps: 5000
+budget_seconds: null
+device: cuda
+protocol: steps
+resume: true

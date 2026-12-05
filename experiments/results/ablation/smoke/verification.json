@@ -1,0 +1,9 @@
+{
+  "all_six_variants_completed": true,
+  "training_rows_identical": true,
+  "validation_rows_identical": true,
+  "seed": 42,
+  "fresh_initialization_paired_within_architecture": true,
+  "scientific_ablation_results": false,
+  "test_access": false
+}

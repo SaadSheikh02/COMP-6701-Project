@@ -1,0 +1,35 @@
+{
+  "notebook_cells_executed": 12,
+  "notebook_schema_valid": true,
+  "local_device": "mps",
+  "notebook_source_embedded": true,
+  "notebook_complete_execution_errors": 0,
+  "colab_drive_mount_and_A100_execution": "Implemented, not remotely tested",
+  "figure_pairs": 7,
+  "png_dpi": 300,
+  "pdf_vector_format": true,
+  "all_requested_run_fields": true,
+  "quick_sizes": [
+    50,
+    100,
+    500
+  ],
+  "completed_seeds": [
+    42
+  ],
+  "full_not_run": true,
+  "single_seed_SD": "undefined/null",
+  "full_execution_budget": "No numeric long-run budget supplied; no full run launched",
+  "embedded_sources_match_current_files": true,
+  "overview_also_300dpi_and_PDF": true,
+  "hardware": {
+    "cpu": "Apple M1",
+    "memory_bytes": 8589934592,
+    "architecture": "arm64",
+    "device": "mps",
+    "torch": "2.6.0",
+    "torchvision": "0.21.0",
+    "cuda_available": false,
+    "mps_available": true
+  }
+}

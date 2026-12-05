@@ -1,0 +1,14 @@
+{
+  "protocol_sha256": "e6e518eb21f1f54dca233804927dd8e5f232d14d488ef1a11ac3aeba83f240d4",
+  "models": [
+    "A",
+    "B",
+    "C"
+  ],
+  "test_samples": 20000,
+  "bootstrap_replicates": 2000,
+  "new_scientific_training": false,
+  "model_D_measured": false,
+  "model_comparison_sha256": "2a41a8519235248c829e45ef9dc645eda39efdb8d638ab9894cbbb3496f7dec5",
+  "statistics_sha256": "a69240978dc15e0a6cc4608f490413ee1f9069ae87706efd6d1079cb7d63ba72"
+}

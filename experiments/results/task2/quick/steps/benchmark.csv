@@ -1,0 +1,3 @@
+stage,measured_seconds,count,unit,rate_per_second
+feature_extraction,18.1139212079579,1200,images,66.24738985133764
+optimizer_training,4.361162204877473,300,updates,68.78900300119163

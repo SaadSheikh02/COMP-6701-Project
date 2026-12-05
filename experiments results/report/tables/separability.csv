@@ -1,0 +1,5 @@
+Representation,Dimensions,Silhouette,Davies-Bouldin,Centroid distance,SB/SW
+backbone,2048,0.0128,10.0620,2.0558,0.0096
+default_hidden,256,0.4802,0.7215,7.7351,1.3530
+train_500_hidden,256,0.3310,0.9829,14.4898,0.7018
+train_500_loa_hidden,128,0.2520,1.3083,3.9452,0.4815

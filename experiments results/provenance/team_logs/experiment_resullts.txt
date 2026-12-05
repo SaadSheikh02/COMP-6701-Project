@@ -1,0 +1,58 @@
+command ran: "python search_supervised.py --train_steps 1000 --loa_steps 5 --train_per_class 500 --valid_per_class 50"
+
+results:
+(comp-6701-project) PS C:\Users\admin\Documents\Projects\COMP-6701-Project> python .\search_supervised.py --train_steps 1000 --loa_steps 5 --train_per_class 500 --valid_per_class 50
+LOA objective: Validation BCE
+Trial logs and checkpoints: C:\Users\admin\Documents\Projects\COMP-6701-Project\supervised_search_yj5sz2v6
+
+trial_001: --lr 0.0001831 --batch_size 256 --disc_layers 3 --disc_widths 512 256 128 --weight_decay 1e-05
+  Validation BCE: 2.203550
+trial_002: --lr 8.585e-05 --batch_size 32 --disc_layers 4 --disc_widths 512 256 128 64 --weight_decay 0.001
+  Validation BCE: 1.188638
+trial_003: --lr 5.37e-05 --batch_size 256 --disc_layers 3 --disc_widths 256 128 64 --weight_decay 1e-05
+  Validation BCE: 1.958121
+trial_004: --lr 9.441e-05 --batch_size 64 --disc_layers 3 --disc_widths 256 128 64 --weight_decay 1e-05
+  Validation BCE: 2.003676
+trial_005: --lr 0.0016 --batch_size 256 --disc_layers 4 --disc_widths 512 256 128 64 --weight_decay 0.0
+  Validation BCE: 4.014812
+trial_006: --lr 8.585e-05 --batch_size 32 --disc_layers 3 --disc_widths 512 256 128 --weight_decay 0.0001
+  Validation BCE: 1.981262
+trial_007: --lr 0.0001188 --batch_size 256 --disc_layers 4 --disc_widths 512 256 128 64 --weight_decay 0.0
+  Validation BCE: 2.250290
+trial_008: --lr 5e-05 --batch_size 256 --disc_layers 3 --disc_widths 1024 512 256 --weight_decay 0.0
+  Validation BCE: 2.061455
+trial_009: --lr 0.0016 --batch_size 128 --disc_layers 1 --disc_widths 256 --weight_decay 0.0
+  Validation BCE: 2.103543
+trial_010: --lr 8.585e-05 --batch_size 32 --disc_layers 1 --disc_widths 128 --weight_decay 0.001
+  Validation BCE: 0.566677
+trial_011: --lr 0.0016 --batch_size 256 --disc_layers 2 --disc_widths 256 128 --weight_decay 0.0001
+  Validation BCE: 2.272726
+trial_012: --lr 8.828e-05 --batch_size 32 --disc_layers 3 --disc_widths 256 128 64 --weight_decay 1e-05
+  Validation BCE: 1.934692
+trial_013: --lr 0.001329 --batch_size 128 --disc_layers 1 --disc_widths 128 --weight_decay 0.0001
+  Validation BCE: 2.063647
+trial_014: --lr 5e-05 --batch_size 32 --disc_layers 2 --disc_widths 256 128 --weight_decay 0.01
+  Validation BCE: 0.603964
+trial_015: --lr 0.0001319 --batch_size 256 --disc_layers 4 --disc_widths 128 64 32 16 --weight_decay 1e-05
+  Validation BCE: 2.095828
+trial_016: --lr 5.619e-05 --batch_size 64 --disc_layers 3 --disc_widths 256 128 64 --weight_decay 0.0001
+  Validation BCE: 1.024513
+trial_017: --lr 0.001119 --batch_size 64 --disc_layers 1 --disc_widths 128 --weight_decay 0.0001
+  Validation BCE: 2.035632
+trial_018: --lr 8.585e-05 --batch_size 32 --disc_layers 1 --disc_widths 128 --weight_decay 0.0001
+  Validation BCE: 0.567919
+trial_019: --lr 7.277e-05 --batch_size 256 --disc_layers 2 --disc_widths 256 128 --weight_decay 1e-05
+  Validation BCE: 1.069641
+trial_020: --lr 6.484e-05 --batch_size 32 --disc_layers 2 --disc_widths 128 64 --weight_decay 1e-05
+  Validation BCE: 0.708209
+trial_021: --lr 0.0016 --batch_size 64 --disc_layers 1 --disc_widths 128 --weight_decay 0.0001
+  Validation BCE: 2.100297
+trial_022: --lr 8.585e-05 --batch_size 32 --disc_layers 1 --disc_widths 128 --weight_decay 1e-05
+  Validation BCE: 0.568542
+trial_023: --lr 0.0016 --batch_size 128 --disc_layers 1 --disc_widths 128 --weight_decay 0.001
+  Validation BCE: 0.670632
+trial_024: --lr 6.558e-05 --batch_size 32 --disc_layers 1 --disc_widths 128 --weight_decay 1e-05
+  Validation BCE: 0.554614
+Default configuration Validation BCE = 2.020834
+Best Validation BCE = 0.554614
+Best flags: --lr 6.558e-05 --batch_size 32 --disc_layers 1 --disc_widths 128 --weight_decay 1e-05

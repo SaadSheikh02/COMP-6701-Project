@@ -1,0 +1,49 @@
+{
+  "train": {
+    "directory_counts": {
+      "fake": 50000,
+      "real": 50000
+    },
+    "metadata_counts": {
+      "real": 50000,
+      "fake": 50000
+    },
+    "rows": 100000,
+    "duplicate_csv_paths": 0,
+    "missing": [],
+    "unlisted": [],
+    "label_or_split_mismatches": []
+  },
+  "valid": {
+    "directory_counts": {
+      "fake": 10000,
+      "real": 10000
+    },
+    "metadata_counts": {
+      "real": 10000,
+      "fake": 10000
+    },
+    "rows": 20000,
+    "duplicate_csv_paths": 0,
+    "missing": [],
+    "unlisted": [],
+    "label_or_split_mismatches": []
+  },
+  "test": {
+    "directory_counts": {
+      "real": 10000,
+      "fake": 10000
+    },
+    "metadata_counts": {
+      "real": 10000,
+      "fake": 10000
+    },
+    "rows": 20000,
+    "duplicate_csv_paths": 0,
+    "missing": [],
+    "unlisted": [],
+    "label_or_split_mismatches": []
+  },
+  "cross_split_original_path_overlap": [],
+  "scope": "All metadata paths checked; no content hashes, identity inference, or full decode scan."
+}

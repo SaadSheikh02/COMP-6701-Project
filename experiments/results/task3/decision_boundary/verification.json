@@ -1,0 +1,10 @@
+{
+  "train_only_existing_PCA": true,
+  "actual_discriminator_not_surrogate": true,
+  "identical_PCA_grid_samples_limits_and_probability_scale": true,
+  "validation_samples": 4000,
+  "test_access": false,
+  "omitted_components_zero_equals_training_mean": true,
+  "original_probabilities_match_PartA": true,
+  "margin_source": "actual final Linear output before Sigmoid; never inverse-sigmoid clipped scores"
+}

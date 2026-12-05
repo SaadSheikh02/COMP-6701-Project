@@ -1,0 +1,16 @@
+[
+  {
+    "from_size": 50,
+    "to_size": 100,
+    "seed": 42,
+    "accuracy_change_percentage_points": 0.5000000000000004,
+    "change_per_1000_additional_images_per_class": 10.000000000000009
+  },
+  {
+    "from_size": 100,
+    "to_size": 500,
+    "seed": 42,
+    "accuracy_change_percentage_points": 3.500000000000003,
+    "change_per_1000_additional_images_per_class": 8.750000000000007
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "signature": "d0e6a18d75443e3aa5089234d4871a01b510d899ea2e144c1505680339afadd7",
+  "completed_rows": 20000,
+  "backbone_seconds": 250.81753963103984,
+  "head_seconds": {
+    "A": 1.7197398303542286,
+    "B": 0.9505394727457315,
+    "C": 1.1775330785894766
+  },
+  "wall_seconds": 300.6218548750039,
+  "complete": true,
+  "features_sha256": "5321e836b7bc85997e461d658258efeda4e406511e20cec691ad70f401246e18",
+  "scores_sha256": "db8b21eea2de8f85b590817c9c07f3a366b89316ad9dda761127af960f6c6a3b"
+}

@@ -1,0 +1,825 @@
+{
+  "python": "3.11.9",
+  "machine": "arm64",
+  "torch": "2.6.0",
+  "device": "mps",
+  "cuda_available": false,
+  "mps_available": true,
+  "backbone_weights": "ResNet50_Weights.IMAGENET1K_V2",
+  "checkpoint": "supervised_search_train_500_and_valid_50/trial_024/discriminator_final.pt",
+  "checkpoint_widths": [
+    128
+  ],
+  "checkpoint_count": 105,
+  "inventory": [
+    {
+      "path": "checkpoints_model5_default/discriminator_0.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_1000.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_1200.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_1400.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_1600.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_1800.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_200.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_2000.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_2200.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_2400.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_2600.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_2800.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_3000.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_3200.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_3400.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_3600.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_3800.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_400.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_4000.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_4200.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_4400.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_4600.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_4800.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_5000.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_5200.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_5400.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_5600.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_5800.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_600.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_6000.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_default/discriminator_800.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_train_per_class_500/discriminator_0.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_train_per_class_500/discriminator_1000.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_train_per_class_500/discriminator_1200.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_train_per_class_500/discriminator_1400.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_train_per_class_500/discriminator_200.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_train_per_class_500/discriminator_400.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_train_per_class_500/discriminator_600.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_train_per_class_500/discriminator_800.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "checkpoints_model5_train_per_class_500_after_loa/discriminator_0.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "checkpoints_model5_train_per_class_500_after_loa/discriminator_1000.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "checkpoints_model5_train_per_class_500_after_loa/discriminator_1200.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "checkpoints_model5_train_per_class_500_after_loa/discriminator_1400.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "checkpoints_model5_train_per_class_500_after_loa/discriminator_1600.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "checkpoints_model5_train_per_class_500_after_loa/discriminator_1800.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "checkpoints_model5_train_per_class_500_after_loa/discriminator_200.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "checkpoints_model5_train_per_class_500_after_loa/discriminator_2000.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "checkpoints_model5_train_per_class_500_after_loa/discriminator_2200.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "checkpoints_model5_train_per_class_500_after_loa/discriminator_2400.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "checkpoints_model5_train_per_class_500_after_loa/discriminator_2600.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "checkpoints_model5_train_per_class_500_after_loa/discriminator_2800.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "checkpoints_model5_train_per_class_500_after_loa/discriminator_3000.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "checkpoints_model5_train_per_class_500_after_loa/discriminator_400.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "checkpoints_model5_train_per_class_500_after_loa/discriminator_600.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "checkpoints_model5_train_per_class_500_after_loa/discriminator_800.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_000/discriminator_0.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_000/discriminator_final.pt",
+      "widths": [
+        512,
+        256
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_001/discriminator_0.pt",
+      "widths": [
+        512,
+        256,
+        128
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_001/discriminator_final.pt",
+      "widths": [
+        512,
+        256,
+        128
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_002/discriminator_0.pt",
+      "widths": [
+        512,
+        256,
+        128,
+        64
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_002/discriminator_final.pt",
+      "widths": [
+        512,
+        256,
+        128,
+        64
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_003/discriminator_0.pt",
+      "widths": [
+        256,
+        128,
+        64
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_003/discriminator_final.pt",
+      "widths": [
+        256,
+        128,
+        64
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_004/discriminator_0.pt",
+      "widths": [
+        256,
+        128,
+        64
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_004/discriminator_final.pt",
+      "widths": [
+        256,
+        128,
+        64
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_005/discriminator_0.pt",
+      "widths": [
+        512,
+        256,
+        128,
+        64
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_005/discriminator_final.pt",
+      "widths": [
+        512,
+        256,
+        128,
+        64
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_006/discriminator_0.pt",
+      "widths": [
+        512,
+        256,
+        128
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_006/discriminator_final.pt",
+      "widths": [
+        512,
+        256,
+        128
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_007/discriminator_0.pt",
+      "widths": [
+        512,
+        256,
+        128,
+        64
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_007/discriminator_final.pt",
+      "widths": [
+        512,
+        256,
+        128,
+        64
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_008/discriminator_0.pt",
+      "widths": [
+        1024,
+        512,
+        256
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_008/discriminator_final.pt",
+      "widths": [
+        1024,
+        512,
+        256
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_009/discriminator_0.pt",
+      "widths": [
+        256
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_009/discriminator_final.pt",
+      "widths": [
+        256
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_010/discriminator_0.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_010/discriminator_final.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_011/discriminator_0.pt",
+      "widths": [
+        256,
+        128
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_011/discriminator_final.pt",
+      "widths": [
+        256,
+        128
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_012/discriminator_0.pt",
+      "widths": [
+        256,
+        128,
+        64
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_012/discriminator_final.pt",
+      "widths": [
+        256,
+        128,
+        64
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_013/discriminator_0.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_013/discriminator_final.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_014/discriminator_0.pt",
+      "widths": [
+        256,
+        128
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_014/discriminator_final.pt",
+      "widths": [
+        256,
+        128
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_015/discriminator_0.pt",
+      "widths": [
+        128,
+        64,
+        32,
+        16
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_015/discriminator_final.pt",
+      "widths": [
+        128,
+        64,
+        32,
+        16
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_016/discriminator_0.pt",
+      "widths": [
+        256,
+        128,
+        64
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_016/discriminator_final.pt",
+      "widths": [
+        256,
+        128,
+        64
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_017/discriminator_0.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_017/discriminator_final.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_018/discriminator_0.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_018/discriminator_final.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_019/discriminator_0.pt",
+      "widths": [
+        256,
+        128
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_019/discriminator_final.pt",
+      "widths": [
+        256,
+        128
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_020/discriminator_0.pt",
+      "widths": [
+        128,
+        64
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_020/discriminator_final.pt",
+      "widths": [
+        128,
+        64
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_021/discriminator_0.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_021/discriminator_final.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_022/discriminator_0.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_022/discriminator_final.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_023/discriminator_0.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_023/discriminator_final.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_024/discriminator_0.pt",
+      "widths": [
+        128
+      ]
+    },
+    {
+      "path": "supervised_search_train_500_and_valid_50/trial_024/discriminator_final.pt",
+      "widths": [
+        128
+      ]
+    }
+  ],
+  "batches": [
+    {
+      "split": "train",
+      "class_to_idx": {
+        "fake": 0,
+        "real": 1
+      },
+      "images": [
+        2,
+        3,
+        224,
+        224
+      ],
+      "features": [
+        2,
+        2048
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "real_scores": [
+        0.6201476454734802,
+        0.4485078752040863
+      ]
+    },
+    {
+      "split": "valid",
+      "class_to_idx": {
+        "fake": 0,
+        "real": 1
+      },
+      "images": [
+        2,
+        3,
+        224,
+        224
+      ],
+      "features": [
+        2,
+        2048
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "real_scores": [
+        0.2440798282623291,
+        0.7582281231880188
+      ]
+    },
+    {
+      "split": "test",
+      "class_to_idx": {
+        "fake": 0,
+        "real": 1
+      },
+      "images": [
+        2,
+        3,
+        224,
+        224
+      ],
+      "features": [
+        2,
+        2048
+      ],
+      "labels": [
+        0,
+        1
+      ],
+      "real_scores": [
+        0.3318128287792206,
+        0.8721592426300049
+      ]
+    }
+  ],
+  "scope": "Six images total; no training, no aggregate evaluation; all checkpoint heads loaded strictly."
+}

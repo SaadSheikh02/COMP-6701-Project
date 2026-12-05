@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "frozen_utc": "2026-11-28T20:31:41.205725+00:00",
+  "basis": "Existing training code/logs and fixed 4000-image validation results only; no current test scores accessed",
+  "threshold": 0.5,
+  "positive_class": "real",
+  "class_to_idx": {
+    "fake": 0,
+    "real": 1
+  },
+  "models": {
+    "A": {
+      "checkpoint": "COMP-6701-Project-main/checkpoints_model5_train_per_class_500/discriminator_1400.pt",
+      "sha256": "11edb34ce0893250ea081a03d1ce1383ecf8e2ca605b4a9c1a0c58fcb6e4f29c",
+      "hidden_widths": [
+        512,
+        256
+      ],
+      "head_parameters": 1180673,
+      "nominal_train_per_class": 500,
+      "training_membership_verified": false,
+      "training_seed_verified": false,
+      "optimizer_settings_verified_for_this_historical_run": false,
+      "historical_updates_from_filename": 1401,
+      "validation_accuracy": 0.81925,
+      "validation_bce": 1.131262400509032,
+      "validation_roc_auc": 0.89774375,
+      "scope": "historical; training-size labels inferred from group provenance, not encoded in head"
+    },
+    "B": {
+      "checkpoint": "COMP-6701-Project-main/checkpoints_model5_train_per_class_500_after_loa/discriminator_3000.pt",
+      "sha256": "03be4744d0a6d7f615747e9a4eefaf632f580c37417bf054aed62cb7aa36b857",
+      "hidden_widths": [
+        128
+      ],
+      "head_parameters": 262401,
+      "nominal_train_per_class": 500,
+      "training_membership_verified": false,
+      "training_seed_verified": false,
+      "optimizer_settings_verified_for_this_historical_run": false,
+      "historical_updates_from_filename": 3001,
+      "validation_accuracy": 0.823,
+      "validation_bce": 0.5133246394306017,
+      "validation_roc_auc": 0.898438125,
+      "scope": "historical; training-size labels inferred from group provenance, not encoded in head"
+    },
+    "C": {
+      "checkpoint": "COMP-6701-Project-main/checkpoints_model5_default/discriminator_6000.pt",
+      "sha256": "0b18bcf7ee86d97cceb29f0eb44a9f669d9b8d5cff7879550c147518b2463368",
+      "hidden_widths": [
+        512,
+        256
+      ],
+      "head_parameters": 1180673,
+      "nominal_train_per_class": 50000,
+      "training_membership_verified": false,
+      "training_seed_verified": false,
+      "optimizer_settings_verified_for_this_historical_run": false,
+      "historical_updates_from_filename": 6001,
+      "validation_accuracy": 0.93225,
+      "validation_bce": 0.1879346595637309,
+      "validation_roc_auc": 0.982443,
+      "scope": "historical; training-size labels inferred from group provenance, not encoded in head"
+    }
+  },
+  "model_D": {
+    "status": "not_trained_or_no_verified_checkpoint",
+    "results": null
+  },
+  "selected_primary_model": "C",
+  "primary_selection_criterion": "Minimum validation BCE among the three already reviewed candidate checkpoints; no unreviewed epoch search",
+  "cohort_selection": "User-specified fixed A/B/C group candidates all reported; not selected/reranked by test",
+  "test_protocol": {
+    "split": "test",
+    "sample_count": "all",
+    "expected_per_class": 10000,
+    "ordering": "ImageFolder sorted paths, fake then real",
+    "primary": "All 20000 official test images",
+    "strict_unseen_sensitivity": "Also exclude lexically first image/class used in initial audit smoke; no retuning",
+    "prior_exposure": "Initial audit inspected two test images for pipeline sanity (smoke_results.json); no aggregate test metric or checkpoint/hyperparameter selection used them."
+  },
+  "data_root": "/Users/avneep/Concordia/Fall 2026/COMP6701/project/dataset/real_vs_fake/real-vs-fake",
+  "batch_size": 16,
+  "device": "mps",
+  "weights": "ResNet50_Weights.IMAGENET1K_V2",
+  "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[232]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)",
+  "backbone_state_sha256": "aec333de17d7fcb7fe17cfb5a53e763f878010dd80972c4b829cc7620168d763",
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 2026,
+    "confidence": 0.95,
+    "method": "Paired image bootstrap, stratified within true class at fixed balanced prevalence; same weights across models; percentile intervals"
+  },
+  "leakage_audit": "Post-freeze exact-byte SHA256 comparison of all test files against all train/valid files; diagnostic only, no post-hoc cohort filtering or tuning",
+  "metrics": [
+    "accuracy",
+    "balanced_accuracy",
+    "precision",
+    "recall",
+    "specificity",
+    "f1",
+    "roc_auc",
+    "pr_auc",
+    "bce"
+  ],
+  "PR_AUC_definition": "Trapezoidal precision-recall area; average precision also reported separately",
+  "inference_time": "Synchronized input transfer + backbone forward plus individual head forward; shared backbone counted once per standalone estimate; excludes decode/warmup/metrics",
+  "parameter_count": "Head parameters trainable during training; evaluation gradients are disabled. Frozen backbone reported separately.",
+  "comparisons": [
+    {
+      "reference": "A",
+      "new": "B",
+      "scope": "primary historical LOA vs default at nominal500/class"
+    },
+    {
+      "reference": "A",
+      "new": "C",
+      "scope": "historical nominal size comparison; unmatched budgets/seeds"
+    },
+    {
+      "reference": "B",
+      "new": "C",
+      "scope": "exploratory historical comparison; size/architecture/budget confounded"
+    }
+  ],
+  "inference": "McNemar exact two-sided; Holm correction over three planned accuracy contrasts; bootstrap intervals are pointwise, not multiplicity-adjusted",
+  "limitations": "Image-level CIs condition on fixed fitted models and class prevalence; exclude training-seed variance and may be optimistic for correlated identities/duplicates",
+  "controlled_ablation_plan_sha256": "0f41582f804ea70e8235929a24388bff8ee97efe3752c63e85e53ae2348aaf42",
+  "controlled_ablation_status": "Pre-registered only; expensive reruns not authorized by a numeric execution budget; no new models in this final test cohort",
+  "missing_interpretability_resources": [],
+  "GradCAM_Kepeng_status": "Unavailable locally; do not recreate or infer spatial findings",
+  "validation_provenance_sha256": "10b774001327cfd800fb8c85d52a96fd1a38ff23de8bed18b204aa7e3b464cef",
+  "source_hashes": {
+    "final_evaluation.py": "83f949d50aa0066abc90c386e927c9f7066d325130bae06ad99999d28a4e3dd6",
+    "final_statistics.py": "1ef761e495807d66019d449b5a7d2eb401da2e643996665f6577218249203399",
+    "common.py": "1e1a68edad496328c8ed0b7b03c67c9f6d976add182da42dc31330793bb66915",
+    "task4_ablation.py": "4ed7fe63f636eaf30653c2fdc6e84d07a7a36249f59568707b0b57f35b758ec6",
+    "evaluate_checkpoints.py": "9517312820c2677ec54c933d4c0241befb94389919fe16e5728dde115982ab99"
+  }
+}

@@ -1,0 +1,1415 @@
+
+--- PDF PAGE 1 ---
+Signal, Image and Video Processing (2024) 18:7921–7938
+https://doi.org/10.1007/s11760-024-03440-6
+ORIGINAL PAPER
+Optimally conﬁgured generative adversarial networks to distinguish
+real and AI-generated human faces
+G. Kalaimani 1 · G. Kavitha 2 · Selvan Chinnaiyan 3 · Srikanth Mylapalli 4
+Received: 15 March 2024 / Revised: 8 July 2024 / Accepted: 10 July 2024 / Published online: 31 July 2024
+© The Author(s), under exclusive licence to Springer-Verlag London Ltd., part of Springer Nature 2024
+Abstract
+Artiﬁcial Intelligence (AI) has come a long way in the last several years, especially in terms of producing human-like faces
+with deep-fake technology. However, the challenge lies in accurately distinguishing between real and AI-generated human
+faces. As the applications of such technology continue to expand, the need for robust classiﬁcation methods becomes crucial to
+ensure ethical and responsible use. Existing Generative Adversarial Networks (GANs) produce increasingly realistic synthetic
+faces, making it difﬁcult for traditional methods to differentiate between real and generated faces. This poses potential risks
+in various domains, including security, identity veriﬁcation, and misinformation. The primary objective of this research is
+to design an optimally conﬁgured GAN capable of distinguishing between real and generated faces and to develop a robust
+classiﬁer that accurately classiﬁes human faces as either real or generative. The results showcase the effectiveness of the
+optimally conﬁgured GAN model in achieving high accuracy, reaching 95%, in distinguishing between real and AI-generated
+faces across state-of-the-art techniques. The research contributes to the ethical deployment of AI technologies, safeguards
+security applications, strengthens identity veriﬁcation systems, combats misinformation, and fosters public trust in the era of
+advanced AI.
+Keywords Artiﬁcial intelligence · Generative adversarial networks · Real and AI-generated human face · Optimal
+conﬁguration · Lyrebird optimization algorithm (LOA)
+1 Introduction
+Signiﬁcant progress has been made in the ﬁeld of AI, espe-
+cially with regard to the creation of synthetic content, as
+demonstrated by GAN Dang et al. [ 5]. This progress has facil-
+itated the creation of increasingly realistic human faces, rais-
+ing challenges in accurately distinguishing between authentic
+and AI-generated images Whittaker et al. [ 36], Monkam and
+Yan [22]. As these technologies become integral to various
+domains, the need for robust classiﬁcation methods becomes
+B G. Kalaimani
+kalaimaniiphd@gmail.com
+1 Computer Science and Engineering, Karpagam College of
+Engineering, Coimbatore, India
+2 Computer Science and Engineering, Muthayammal
+Engineering College, Namakkal, India
+3 School of Computer Science and Engineering, REV A
+University, Bangalore, Karnataka, India
+4 Department of CSE, Koneru Lakshmaiah Education
+Foundation, Vijayawada, Andrapradesh, India
+imperative to ensure ethical and responsible deployment
+Mirsky and Lee [ 20]. GAN have emerged as a cornerstone in
+the synthesis of realistic human faces Caramihale et al. [ 3],
+Alqahtani et al. [ 1]. However, the growing sophistication of
+GANs presents a signiﬁcant challenge in discerning between
+real and AI-generated faces Moshel et al. [ 23], Meyer [ 21].
+This challenge is underscored by studies revealing the human
+perceptual limitations in discriminating V oss et al. [ 34]
+between the two, prompting the exploration of advanced
+methodologies for reliable classiﬁcation Pataranutaporn et al.
+[26]. The increasing realism of AI-generated Khoo et al. [ 9]
+faces poses challenges in reliable classiﬁcation, particularly
+in security, identity veriﬁcation, and misinformation detec-
+tion Korshunov and Marcel [ 15], Zhang and Ghorbani [ 39].
+Traditional methods struggle to distinguish between real and
+synthetic faces Man and Chahl [ 18], necessitating innova-
+tive approaches to address the limitations and uncertainties
+associated with this evolving technology V erdoliva [ 33].
+Creating and implementing an efﬁcient system for the
+classiﬁcation of genuine and AI-generated human faces is
+the main goal of this research Caporusso et al. [ 4]. The
+123
+
+--- PDF PAGE 2 ---
+7922 Signal, Image and Video Processing (2024) 18:7921–7938
+proposed methodology involves a comprehensive prepro-
+cessing pipeline consisting of two pivotal stages. Firstly,
+Image Standardization is employed to ensure uniformity in
+image characteristics, mitigating biases and disparities. Sub-
+sequently, Feature Extraction via ResNet-50 Li and Lima
+[16], Quach [ 28] is utilized to capture intricate facial fea-
+tures crucial for discrimination. The classiﬁcation process
+involves a GAN Shen et al. [ 30], Wang et al. [ 35]. With the
+discriminator playing a key role in distinguishing between
+real and AI-generated faces Tolosana et al. [ 32]. The goal
+of the Lyrebird Optimization Algorithm (LOA) is to ﬁnd
+the ideal weights in order to maximize the discriminator’s
+performance. The ﬁndings of this study have important ram-
+iﬁcations for improving our knowledge of the utilization
+of AI-generated information in society. The outcomes of
+this work support the ethical and responsible application of
+AI technology by overcoming the difﬁculties in identifying
+between generative and real-world human faces Guarnera
+et al. [ 8], Devi et al. [ 7]. Moreover, the integration of the
+LOA adds a novel dimension, potentially enhancing the per-
+formance of discriminative models in the context of GANs.
+The ﬁndings are expected to guide future developments in the
+ﬁeld, ensuring the reliability and trustworthiness of AI-based
+facial recognition systems Partadiredja et al. [ 25].
+2 Literature review
+Yegemberdiyeva and Amirgaliyev [ 38] discuss the 2021
+introduction of GAN, which creates artiﬁcial human-like
+faces for video processing, entertainment, and marketing
+campaigns. The study focuses on efﬁciency in identifying,
+differentiating, and memorizing actual and false faces. It cov-
+ers human decision-making, facial recognition, and factors
+inﬂuencing face memorization.
+Baraheem and Nguyen [ 2] developed a framework using
+convolutional neural networks to distinguish AI-generated
+images from actual ones. They used transfer learning and
+Class Activation Maps to identify discriminative cues. The
+method achieved 100% accuracy on a dataset, with Efﬁ-
+cientNetB4 being the best detector. Adam was used as an
+optimizer.
+The "forensic similarity method" is a 2021 detection
+approach that compares face and background similarity in
+video frames. The study uses FaceForensics and Celeb-
+DF datasets, showing improved generalization ability and
+8–12% accuracy increase compared to Exception and Xcep-
+tion Pan et al. [ 24].
+The study proposes a deepfake detection intelligence
+forensic technique using GANs in speech, audio, and image
+domains. The technique uses a guided ﬁlter to identify texture
+artefacts and probable forging elements, and the Resnet18
+classiﬁcation network to identify genuine and false images
+of faces. The method achieves the highest detection accuracy
+available Yang et al. [ 37].
+Senapati et al. discuss common conditions like diabetes,
+high cholesterol, heart attacks, and cancer. They use food
+photos to create a system for recognizing and detecting food
+allergies. ResNet50, a transfer learning method, achieves
+95% accuracy and is trained to deliver nutrients and food
+types Senapati et al. [ 29].
+Dehghani et al. [ 6] proposed the LOA, a bio-inspired
+metaheuristic algorithm that mimics the natural behavior
+of lyrebirds in the wild. The algorithm consists of explo-
+ration and exploitation phases, with the CEC 2017 test suite
+assessing its effectiveness. The simulations showed LOA ’s
+strong exploration, exploitation, and balancing capabilities,
+outperforming twelve popular metaheuristic algorithms in
+problem-solving. This innovative approach has the potential
+to improve optimization in practical situations.
+In Kong et al. [ 10, 13, 14], highlighted the technological
+advancements in deep learning, enabling sophisticated face
+manipulation schemes, which raise severe trust and secu-
+rity concerns. They proposed a method to detect forged faces
+and locate manipulated regions using a segmentation map for
+high-level semantic clues and a noise map for low-level clues.
+Their model combines features from these two modules,
+achieving state-of-the-art detection accuracy and localization
+performance.
+In Miao et al. [ 19] addressed the challenges of generaliza-
+tion and robustness in face forgery detectors. They introduced
+the High-Frequency Fine-Grained Transformer (F2Trans)
+network, featuring Central Difference Attention (CDA) and
+High-frequency Wavelet Sampler (HWS). This approach
+enhances the detection of ﬁne-grained forgery traces in both
+spatial and frequency domains, signiﬁcantly improving per-
+formance across multiple benchmarks.
+In Kong et al. [ 12] developed a more general fake face
+detection model using the Vision Transformer (ViT) archi-
+tecture. By freezing the pretrained ViT weights and updating
+only the Low-Rank Adaptation (LoRA) modules, along
+with applying Single Center Loss (SCL), they improved
+the model’s generalization capabilities, achieving state-of-
+the-art detection performance in cross-manipulation and
+cross-dataset evaluations.
+In Luo et al. [ 17] proposed the Critical Forgery Min-
+ing (CFM) framework to enhance the generalization and
+robustness of face forgery detection models. Their approach
+includes ﬁne-grained triplet building, relation learning pro-
+totypes, and a progressive learning controller. The CFM
+framework, adaptable with various backbones, achieved out-
+standing forgery detection performance under challenging
+evaluation settings.
+In Kong et al. [ 10, 13, 14] provided a comprehensive
+survey on face authentication and presentation attacks, high-
+lighting the need for joint physical and digital face attack
+123
+
+--- PDF PAGE 3 ---
+Signal, Image and Video Processing (2024) 18:7921–7938 7923
+detection. They reviewed both types of attacks and exist-
+ing counter-attack methodologies, discussing future research
+directions to improve face forensics’ integrity.
+In Kong et al. [ 11] introduced a paradigm to reveal
+authentic faces hidden behind fake ones using joint face
+and audio information. Their model leverages cross-modality
+transferable capabilities, achieving promising results in face
+reconstruction performance and identity inference accuracy.
+In Sun et al. [ 31] proposed the Dual Contrastive Learn-
+ing (DCL) framework for face forgery detection. DCL
+constructs positive and negative data pairs to perform con-
+trastive learning at different granularities, enhancing the
+model’s generalization by focusing on essential discrepan-
+cies between real and fake faces. Their method demonstrated
+superior generalization on multiple datasets.
+In Kong et al. [ 10, 13, 14] introduced Echo-FAS, an
+acoustic modality-based face anti-spooﬁng system. This
+cost-effective solution uses a speaker and microphone to cap-
+ture 3D geometrical information for face liveness detection.
+Echo-FAS enhance existing RGB-based models’ robust-
+ness, mitigating overﬁtting and improving accuracy without
+requiring expensive hardware.
+In Qian et al. [ 27] proposed the Frequency in Face Forgery
+Network (F-Net), leveraging frequency-aware clues to detect
+forgery patterns. Their approach, using frequency-domain
+transformations like DCT, signiﬁcantly outperformed state-
+of-the-art methods on the FaceForensics dataset, especially
+in low-quality media scenarios.
+3 Research methodology
+The increasing realism of GANs in creating synthetic human
+faces poses challenges in accurately distinguishing between
+real and AI-generated faces. Studies indicate that synthetic
+faces can be visually indistinguishable from real ones, which
+can affect perceptions of trustworthiness. Traditional GANs
+face several challenges in this regard, including the difﬁ-
+culty in differentiating between real and generated faces due
+to subtle visual cues like texture and lighting. Mode col-
+lapse can further limit GANs by reducing the diversity of
+generated faces needed for accurate classiﬁcation, while dis-
+criminators may struggle to generalize features across diverse
+demographic groups, potentially leading to biased classiﬁca-
+tions.
+To address these challenges, optimizing GAN conﬁgu-
+ration is essential. This involves designing discriminators
+that effectively capture nuanced differences, reﬁning archi-
+tectural adjustments to enhance the realism of generated
+faces, and ensuring robust feature extraction that accounts
+for variations in pose and expression. Optimal conﬁguration
+also stabilizes training and improves convergence, thereby
+enhancing the GAN’s accuracy and reliability in classifying
+Fig. 1 Overview of the research methodology
+human faces. This capability is crucial for applications in
+security, identity veriﬁcation, and misinformation detection.
+This research integrates ResNet-50 for extracting detailed
+features and combines it with an optimized GAN framework
+to effectively distinguish between real and AI-generated
+human faces. ResNet-50, deep convolutional neural net-
+work architecture, excels in feature extraction by capturing
+intricate details and hierarchical features in images. This
+capability enhances the discriminative power necessary for
+accurate face recognition tasks.
+Optimizing the conﬁguration of a Generative Adversar-
+ial Network (GAN) is critical for accurately distinguishing
+between real and generated human faces. A well-conﬁgured
+GAN enhances the realism of generated faces through reﬁned
+architectural choices and training methodologies, challeng-
+ing traditional classiﬁcation methods. Addressing issues
+like mode collapse ensures a diverse range of realistic
+faces, essential for reliable classiﬁcation tasks. Furthermore,
+optimized GANs improve the discriminative power of the
+discriminator network, enabling it to identify subtle visual
+cues that differentiate real faces from generated ones. This
+enhancement in feature extraction quality strengthens the
+performance of subsequent classiﬁcation models across dif-
+ferent demographics and applications, including security,
+identity veriﬁcation, and combating misinformation.
+Given the complexity and time-consuming nature of man-
+ual or trial-and-error approaches to identifying optimal con-
+ﬁgurations for GANs, this research incorporates optimization
+techniques named Lyrebird Optimization Algorithm (LOA)
+to efﬁciently determine the best hyperparameters for achiev-
+ing robust performance in face classiﬁcation tasks. This
+research’s novelty lies in its innovative use of ResNet-50
+for feature extraction and its integration with an optimally
+conﬁgured GAN, offering a substantial advancement in the
+ﬁeld of image classiﬁcation and its practical applications.
+Figure 1 illustrates the overview of the proposed approach in
+identifying real and AI-generated human faces.
+3.1 Dataset description
+This research study used 500 real images from Kaggle and
+an additional set of AI-generated images from the Runway
+software application to create synthetic faces. The images
+123
+
+--- PDF PAGE 4 ---
+7924 Signal, Image and Video Processing (2024) 18:7921–7938
+Fig. 2 Sample of real and the AI-generated images
+underwent preprocessing to enhance discriminative features
+and prepare the data for classiﬁcation. The preprocessing
+pipeline included Image Standardization and Feature Extrac-
+tion to enhance the accuracy of the results. Figure 2 shows
+samples of real and AI-generated images.
+3.2 Image standardization
+Image standardization is a crucial pre-processing step that
+ensures consistent characteristics in all images in a dataset,
+including normalizing pixel values, adjusting image sizes,
+and applying other normalization techniques, thereby creat-
+ing a uniform foundation for analysis and classiﬁcation.
+3.3 Feature extraction using ResNet-50
+The research used ResNet-50, a reliable CNN architecture,
+to extract high-level features from images. This method is
+ideal for distinguishing between real and AI-generated faces.
+ResNet-50’s robust architecture and autonomous learning of
+hierarchical features make it superior to other CNN tech-
+niques and traditional methods, making it a preferred choice
+for various applications. Figure 3 provides an overview of
+the feature extraction process using ResNet-50.
+3.3.1 Input image
+The process begins with the input of an image into the
+ResNet-50 architecture. Typically, ResNet-50 is pretrained
+on large image datasets, such as ImageNet, to learn a diverse
+set of features. This pretrained model can then be used as
+a feature extractor for various downstream tasks, including
+classifying real and AI-generated faces.
+3.3.2 Layer-by-layer processing
+The input image undergoes a series of convolutional and
+pooling layers in a hierarchical fashion. Each layer extracts
+increasingly abstract and complex features from the image.
+Fig. 3 ResNet-50 feature extraction overview
+The depth of ResNet-50 allows it to capture intricate patterns
+and representations in the data.
+3.3.3 Residual blocks
+Multiple convolutional layers are present in each of the resid-
+ual blocks that make up ResNet-50. These blocks have skip
+connections that bypass one or more layers, allowing the
+network to directly learn the residual features. The skip con-
+nections mitigate the vanishing gradient problem, facilitating
+the training of deep networks.
+3.3.4 Global average pooling
+It is common practice for utilizing a global average pooling
+layer at the end of the network. This layer reduces the spatial
+dimensions of the features to a single value per feature map.
+It helps in aggregating the learned features across the entire
+spatial extent of the input.
+3.3.5 Feature vector
+A feature vector representing the high-level features taken
+out of the input image is the result of the global average
+pooling layer. This vector encapsulates the most discrimina-
+tive information learned by ResNet-50 during its hierarchical
+processing.
+3.3.6 Transfer learning
+The pretrained ResNet-50 model is a feature extractor that
+may be applied to feature extraction for a particular purpose,
+like identifying between genuine and AI-generated faces.
+The weights learned during the initial training on a large
+123
+
+--- PDF PAGE 5 ---
+Signal, Image and Video Processing (2024) 18:7921–7938 7925
+Fig. 4 Step-by-step process for
+the GAN in classifying real and
+AI-generated human faces
+dataset (like ImageNet) are retained, and only the ﬁnal fully
+connected layers are replaced or ﬁne-tuned for the target task.
+3.3.7 Feature representation
+The feature vector extracted by ResNet-50 serves as a rich
+representation of the input image, capturing intricate details,
+textures, and patterns that are crucial for subsequent classi-
+ﬁcation tasks.
+ResNet-50 operates by leveraging its deep architecture
+with residual connections to hierarchically extract increas-
+ingly complex features from input images. The resulting
+feature vector serves as a high-level representation that
+can be employed in downstream tasks, such as classifying
+real and AI-generated faces, through the process of trans-
+fer learning. The images underwent Image Standardization
+and Feature Extraction through ResNet-50, culminating in
+a dataset enriched with standardized and feature-enhanced
+images.
+3.4 Generative adversarial networks (GAN)
+GAN play a pivotal role in distinguishing between real and
+AI-generated human faces, offering a powerful framework
+for both the creation and identiﬁcation of synthetic content.
+Whereas the discriminator seeks to accurately discriminate
+between actual and created images, the generator works to
+create artiﬁcial faces that are identical to genuine ones. The
+capacity of the generator to produce realistic faces and the
+discriminator to differentiate between real and synthetic sam-
+ples are both improved by this adversarial interaction. The
+effectiveness of GANs in generating realistic faces presents
+a challenge in discrimination. As GANs advance, they pro-
+duce synthetic faces that closely resemble real faces, making
+it increasingly problematic for traditional methods to dif-
+ferentiate between the two. This challenge underscores the
+need for innovative approaches to accurately classify faces
+Fig. 5 Overview of GAN for classifying real and AI-generated images
+as either real or AI-generated. Researchers often focus on
+optimizing GANs speciﬁcally for the task of discrimination
+between real and generated faces. This research integrates the
+GAN architecture optimally to enhance the discriminator’s
+discriminatory capabilities. The sequential procedure for the
+GAN in identifying actual and AI-generated human faces is
+depicted in Fig. 4. The Fig. 5 exhibits the overview of GAN
+for Classifying Real and AI-Generated Images.
+Step 1 : Overview of GAN Architecture.
+Generative Adversarial Networks consist of two main
+components: the Generator (G) and the Discriminator (D).
+The Generator creates synthetic images from a random noise
+vector x, drawn from a probability distribution p
+z(z), typ-
+ically a Gaussian distribution. The Discriminator evaluates
+these images, attempting to distinguish between real images
+drawn from the data distribution Pdata (x) and fake images
+produced by the Generator.
+Mathematical Expression for Generator and Discrimina-
+tor:
+• Generator: G (z; θg) where z is the input noise vector, and,
+θg are the parameters of the Generator.
+• Discriminator: D(x; θg) where z is the input image, and
+θg are the parameters of the Discriminator.
+123
+
+--- PDF PAGE 6 ---
+7926 Signal, Image and Video Processing (2024) 18:7921–7938
+Step 2 : Training the Discriminator.
+The Discriminator is trained to maximize its ability to
+correctly label real images as real and generated images as
+fake.
+Loss Function for Discriminator by Eq. ( 1):
+(1)
+L D /equal1−1
+2 Ex∼Pdata (x)
+[
+log D (x)]
+− 1
+2 Ez∼Pz (z)
+[
+log ((1 − D(G (z)))]
+This expression represents the average log-likelihood that
+the Discriminator correctly classiﬁes real and generated
+images. The ﬁrst term is the log probability of the Discrimi-
+nator labelling real images as real, and the second term is the
+log probability of it labelling fake images as fake.
+Step 3 : Training the Generator.
+The Generator is trained to fool the Discriminator by pro-
+ducing images that are indistinguishable from real images.
+Loss Function for Generator by Eq. ( 2):
+L
+G /equal1−1
+2 Ez∼Pz (z)
+[
+log D(G(z))
+]
+(2)
+This function aims to minimize the log probability that
+the Discriminator correctly identiﬁes the images produced
+by the Generator as fake. Essentially, the Generator is trained
+to maximize the mistake rate of the Discriminator.
+Step 4 : GAN Training Process.
+Training a GAN involves alternately updating the Dis-
+criminator and the Generator. This is typically done using
+stochastic gradient descent (SGD) or a similar optimization
+technique.
+Training Algorithm:
+For each batch of data:
+• Update the Discriminator by ascending its gradient by
+Eq. ( 3):
+∇
+θd
+1
+m
+∑ m
+i/equal11
+[
+log D
+(
+x(i)
+)
++l o g
+(
+1 − D
+(
+G
+(
+z(i)
+)))]
+(3)
+• Update the Generator by descending its gradient by Eq. ( 4):
+∇θd
+1
+m
+∑ m
+i/equal11 log
+(
+1 − D
+(
+G
+(
+z(i)
+)))
+(4)
+Step 5 : Classifying Real and Al-Generated Faces.
+Once trained, the Discriminator in the GAN can serve
+as a classiﬁer to determine whether a given face is real or
+generated by evaluating D(x), where a higher value indicates
+a real image and a lower value suggests a generated image.
+Classiﬁcation Criterion:
+• Real face if D(x) > threshold
+• Generated face if D(x) < threshold
+Step 6 : Reﬁnement and Evaluation.
+The ﬁnal step involves reﬁning the model through fur-
+ther training and evaluating its performance on validation
+set to adjust parameters like the threshold for classiﬁca-
+tion. This step-by-step process, coupled with mathematical
+expressions, explains how GANs function in distinguishing
+between real and AI-generated human faces. The effective
+conﬁguration of the network and careful training are key to
+achieving high accuracy in such applications.
+GANs face challenges in classifying real and generated
+human faces due to training instability, mode collapse, and
+difﬁculty in capturing subtle differences, potential bias, and
+high computational demands. Hyperparameter optimization
+is essential to address these issues, as it stabilizes training,
+mitigates mode collapse, enhances the Discriminator’s abil-
+ity to detect subtle differences, reduces bias, and increases
+efﬁciency. This process ensures that GANs can achieve accu-
+rate, diverse, and reliable performance in distinguishing real
+from AI-generated faces. In GANs, several hyperparameters
+need optimization they are Learning rate ( α), Batch size (B),
+Number of layers in Generator and Discriminator, Number of
+neurons per layer, Regularization parameters and let’s denote
+these hyperparameters collectively as θ.
+3.5 Lyrebird optimization algorithm ( LOA)
+The LOA draws inspiration from the natural behavior of lyre-
+birds, speciﬁcally manifesting a key behavioral characteristic
+observed when these birds sense potential danger [ 30]. In
+response to a perceived threat, the lyrebird exhibits a distinc-
+tive strategy: it momentarily pauses, conducts a meticulous
+scan of its surroundings, and subsequently makes a decision
+to either escape from the immediate environment or seek
+refuge in a suitable hiding place. This innate survival strategy
+of lyrebirds during moments of danger serves as a foundation
+for the mathematical modeling incorporated into the design
+of the LOA. In the context of the research, this behavioral
+emulation is leveraged to enhance the optimization process
+for identifying optimal weights in the Discriminator of a
+GAN. The LOA ’s utilization of lyrebird-inspired strategies,
+such as careful exploration and decisive exploitation, reﬂects
+a unique and bio-inspired approach to algorithmic optimiza-
+tion, offering a promising avenue for achieving efﬁcient and
+effective parameter tuning in complex computational tasks.
+Hyperparameter optimization is crucial for improving the
+performance of GAN. The LOA can be used to automate and
+optimize the selection of hyperparameters. Here’s a simple
+yet in-depth explanation of how this process works, includ-
+ing relevant mathematical expressions. Figure 6 shows the
+123
+
+--- PDF PAGE 7 ---
+Signal, Image and Video Processing (2024) 18:7921–7938 7927
+Fig. 6 Flow Chart of LOA
+ﬂow Chart of LOA. It involves several agents (solutions) that
+explore the hyperparameter space to ﬁnd the optimal set θ*.
+3.5.1 Initial solution generation
+Generating diverse and effective initial Discriminator weight
+sets is a crucial step for identifying optimal weights in a
+GAN. The LOA ’s initial solution generation is inspired by
+the behavioral traits of lyrebirds during moments of per-
+ceived danger. By incorporating randomness within speciﬁed
+bounds, the algorithm establishes an initial set of solutions
+that emulate the careful exploration observed in lyrebirds. Let
+X
+i denote a solution vector in the ith iteration, corresponding
+to a set of weights for the Discriminator θD. Each compo-
+nent of X i is initialized randomly within speciﬁed bounds in
+Eq. ( 5) and ( 6).
+123
+
+--- PDF PAGE 8 ---
+7928 Signal, Image and Video Processing (2024) 18:7921–7938
+X /equal1
+⎡
+⎢⎢
+⎢⎢⎢
+⎢
+⎢⎣
+X
+1
+...
+Xi
+..
+.
+X
+N
+⎤
+⎥⎥
+⎥⎥⎥
+⎥
+⎥⎦
+N ×m
+/equal1
+⎡
+⎢⎢
+⎢⎢⎢
+⎢
+⎢⎣
+x
+1, 1 ··· x1, d ··· x1, m
+... . . . ... . . . ...
+xi,1 ··· xi, d ··· xi, m
+..
+. . . . ..
+. . . . ..
+.
+x
+N ,1 ··· xN , d ··· xN , m
+⎤
+⎥⎥
+⎥⎥⎥
+⎥
+⎥⎦
+N ×m
+(5)
+xi, d /equal1lbd + r · (ubd − lbd ) (6)
+where each Xi indicates the ith member or potential solution
+inside the population, and X is the matrix of the LOA popu-
+lation. The variable xi,d corresponds to the dth dimension or
+decision variable of the ith member in the search space. N sig-
+niﬁes the total number of lyrebirds in the population, while m
+denotes the count of decision variables. The variable r takes
+on a random value within the range [0, 1]. Additionally, lbd
+and ubd represent the lower and upper bounds, respectively,
+of the dth decision variable.
+Since every member of the LOA represents a potential
+solution to the issue at hand, it is possible to evaluate the
+objective function linked to each member of the LOA. Conse-
+quently, for every LOA member, an objective function value
+is obtainable. This collection of evaluated values, equivalent
+to the population size, can be succinctly represented as a
+vector in accordance with Eq. ( 7).
+F /equal1
+⎡
+⎢⎢⎢⎢
+⎢
+⎢
+⎢⎣
+F
+1
+..
+.
+F
+i
+..
+.
+F
+N
+⎤
+⎥⎥⎥⎥
+⎥
+⎥
+⎥⎦
+N ×1
+/equal1
+⎡
+⎢⎢⎢⎢
+⎢
+⎢
+⎢⎣
+F(X
+1)
+..
+.
+F(X
+i )
+..
+.
+F(X
+N )
+⎤
+⎥⎥⎥⎥
+⎥
+⎥
+⎥⎦
+N ×1
+(7)
+Here, the evaluated objective function based on the ith
+LOA member is denoted by Fi, and the evaluated objective
+function vector is represented by F. The primary objective
+is to inject diversity into the initial solutions, encourag-
+ing exploration across the parameter space. This diversity
+sets the foundation for the subsequent optimization process.
+The initially generated solutions serve as the starting point
+for the optimization process. The LOA will subsequently
+iteratively reﬁne and optimize these solutions based on the
+Discriminator’s performance in distinguishing between real
+and generated samples. Initialization: Randomly initialize a
+population of solutions (agents) with different sets of hyper-
+parameters θ
+1, θ2, ... , θn Eq. ( 8).
+θi /equal1
+{
+αi , Bi , Lgen, i , Ldisc , i , Ngen, i , Ndisc , i , λi
+}
+(8)
+where Lgen, i and Ldisc , i are the number of layers, Ngen, i
+and Ndisc , i are the number of neurons per layer, and λi is the
+regularization parameter.
+3.5.2 Fitness computation
+Each set of hyperparameters is evaluated by training the
+GAN and calculating its performance using a ﬁtness function.
+The ﬁtness function measures how well the GAN distin-
+guishes between real and generated faces. The ﬁtness metric
+employed in the Discriminator formula is the binary cross-
+entropy loss, and the ﬁtness function may be written as
+follows Eq. ( 9):
+F
+D /equal1−[Ereal [log D (x)] + Egenerated [log(1 − D(G(z)))]]
+(9)
+Here, the ﬁtness function is the negative of the binary
+cross-entropy loss, which is computed by evaluating the Dis-
+criminator’s performance on both real (x) and generated G(z)
+samples. The expectations E
+real and E generated represent the
+averages over real and generated samples, respectively. The
+terms log D(x) and log (1-D (G (z))) is the log probabilities
+assigned by the Discriminator to real and generated samples,
+respectively. The objective of the LOA is to iteratively adjust
+the weights of the Discriminator ( θ
+D) based on the computed
+ﬁtness values, aiming to minimize this binary cross-entropy
+loss. The optimization process involves searching for weight
+conﬁgurations that enhance the Discriminator’s ability to
+accurately classify real and generated samples, contributing
+to the overall effectiveness of the GAN in generating realistic
+synthetic data.
+3.5.3 Solution updating
+Utilising the mathematical modelling of the lyrebird strat-
+egy when it detects danger, the positions of the population
+members are updated in each iteration. The two stages of this
+population update process—running away and hiding—mir-
+ror the choices made by lyrebirds in similar circumstances.
+In formulating LOA, Eq. ( 10) is employed to simulate the
+lyrebird’s decision-making process when choosing between
+escape and hiding strategies during times of danger. Con-
+sequently, during each iteration, the update of each LOA
+member’s position is exclusively inﬂuenced by either the ﬁrst
+or second phase, emulating the lyrebird’s distinct decision in
+the given situation.
+U pdate process f or X
+i :
+{
+based on phase 1, rp ≤ 0.5
+based on phase 2, else
+(10)
+In this case, r p is a random number within the range [0,
+1].
+3.5.3.1 Escaping strategy (exploration phase) Utilising a
+model of the lyrebird’s escape from the danger position to the
+123
+
+--- PDF PAGE 9 ---
+Signal, Image and Video Processing (2024) 18:7921–7938 7929
+safe zones, the population member’s position is updated in
+the search space throughout this phase of LOA. The lyrebird’s
+capacity to explore new locations in the problem-solving
+space and make large positional changes after moving to a
+safe place is indicative of LOA ’s global search exploration
+capability. The positions of other population members with
+higher objective function values are regarded as safe areas
+for each member in the LOA design. Equation ( 11)i st h u s
+able to be utilised to ﬁnd the set of safe regions for each LOA
+member.
+SA
+i /equal1
+{
+Xk , Fk < Fi and k ∈ {1, 2, ... , N }},
+where i /equal11, 2, ... , N , (11)
+In this case, X k is the kth row of the X matrix, which has
+a better objective function value (i.e., F k) than the ith LOA
+member (i.e., F k <F i). SA i is the set of safe areas for the ith
+lyrebird.
+It is anticipated in the LOA design that the lyrebird
+sometimes makes its way to one of these secure locations.
+Equation ( 12), which is based on the lyrebird displace-
+ment modelling in this phase, is used to determine a new
+position for each LOA member. Then, in accordance with
+Eq. ( 13), this new position takes the place of the relevant
+member’s prior position if the value of the objective function
+is enhanced.
+x
+P1
+i, j /equal1xi, j + ri, j ·
+(
+SSA i, j − Ii, j · xi, j
+)
+,( 1 2 )
+Xi /equal1
+{
+x P1
+i , F P1
+i ≤ Fi ,
+Xi , elsse (13)
+Here, SSAi is the selected safe area for ith lyrebird, SSA i,j
+is its jth dimension, X P1
+i is the new position calculated for
+the ith lyrebird based on escaping strategy of the proposed
+LOA, X
+P1
+i, j is its jth dimension, F P1
+i is its objective function
+value, r i,j are random numbers from the interval [0, 1], and
+Ii,j are numbers that are randomly selected as 1 or 2.
+3.5.3.2 Hiding strategy (exploitation phase) During this
+stage of LOA, the population member’s position is modi-
+ﬁed in the search space according to the lyrebird’s modeled
+approach of hiding in its immediate safe area. The lyre-
+bird’s position changes somewhat when it moves in little
+steps to ﬁnd a good hiding place and accurately scans its
+surroundings, demonstrating the LOA ’s potential for use in
+local search.
+In LOA design, a new position is determined for each LOA
+member utilizing Eq. ( 14) based on the modeling of the lyre-
+bird’s migration towards the nearby appropriate region for
+concealment. If, in accordance with Eq. ( 15), this new posi-
+tion enhances the value of the objective function, it replaces
+the prior position of the associated member.
+x
+P2
+i, j /equal1xi, j +
+(
+1 − 2ri, j · xi, j
+)
+· ub j − lb j
+t (14)
+Xi /equal1
+{
+x P2
+i , F P2
+i ≤ Fi ,
+Xi , elsse (15)
+Here, X P2
+i is the new position calculated for the ith lyre-
+bird based on the hiding strategy of the proposed LOA, x P2
+i, j is
+its jth dimension, F P2
+i is its objective function value, r i,j are
+random numbers from the interval [0, 1], and t is the iteration
+counter.
+After completing the iterations, the hyperparameters cor-
+responding to the best-performing agent are selected as the
+optimal set θ∗ Eq. ( 16).
+θ∗ /equal1arg max
+θi
+F(θi ) (16)
+This process ensures that the GAN is conﬁgured with the
+hyperparameters that maximize its performance in classify-
+ing real and generated human faces. The LOA efﬁciently
+explores the hyperparameter space and converges to an
+optimal solution. By integrating the LOA, the research
+aims to enhance the efﬁciency of weight optimization for
+the Discriminator, leveraging the algorithm’s capabilities
+in balancing exploration and exploitation during the search
+process. This innovative approach holds the potential to con-
+tribute to improved adversarial learning dynamics within the
+GAN framework, leading to enhanced discriminative capa-
+bilities of the Discriminator and, consequently, improved
+overall GAN performance.
+3.5.3.3 Iterative training Iterative Training is a pivotal con-
+cept in the framework of a GAN, where the process revolves
+around the continuous reﬁnement of both the G and D.
+The iterative cycle begins with the training of the Genera-
+tor to craft synthetic samples closely resembling real data,
+aiming to minimize the binary cross-entropy loss. Subse-
+quently, the Discriminator undergoes training to adeptly
+distinguish between real and generated samples, working
+to minimize the classiﬁcation error. This process alternates
+between training the G and D, fostering an adversarial rela-
+tionship. The iterative dynamics aim to achieve equilibrium,
+where the Generator produces synthetic samples indistin-
+guishable from real data, and the Discriminator struggles to
+reliably differentiate between the two. The iterative training
+process involves a delicate balancing act, ensuring improve-
+ments in one component prompt adjustments in the other.
+This dynamic equilibrium is crucial for the GAN to gener-
+ate high-quality, realistic synthetic data. Training iterations
+persist until a convergence criterion is met, signaling the
+123
+
+--- PDF PAGE 10 ---
+7930 Signal, Image and Video Processing (2024) 18:7921–7938
+Generator’s proﬁciency in generating synthetic data and the
+Discriminator’s challenge in discerning between real and
+generated samples.
+3.5.3.4 Loss functions The Loss Functions are critical com-
+ponents that guide the training process by quantifying the
+performance of both the D and G. The GAN framework
+involves two primary loss functions: D Loss and G Loss.
+3.5.3.5 Discriminator loss The D Loss assesses how well
+the D is able to distinguish between real and generated sam-
+ples. It is typically formulated as binary cross-entropy loss.
+Mathematically, the Discriminator Loss (L
+D)i se x p r e s s e da s
+Eq. ( 17).
+L D /equal1−1
+m
+∑ m
+i/equal11 (log D(x(i))+l o g ( 1 + D (G(z(i)))))
+(17)
+where, m is the batch size, D(x(i)) is the probability assigned
+by the Discriminator to the real sample x(i) and D(G(z(i))) is
+the probability assigned to the generated sample G(z(i)).
+3.5.3.6 Generator loss The Generator Loss evaluates how
+well the Generator can deceive the Discriminator by produc-
+ing synthetic samples that resemble real data. The Generator
+Loss L
+G is formulated as Eq. ( 18):
+LG /equal1−1
+m
+∑ m
+i/equal11 log ( D (G(z(i)))) (18)
+Here, D (G (z (i))) represents the probability assigned by
+the Discriminator to the generated sample G(z (i)).
+These loss functions are integral to the training process
+in a GAN. During training iterations, the Discriminator and
+Generator aim to minimize and maximize their respective
+loss functions, leading to an adversarial dynamic that drives
+the GAN towards generating increasingly realistic synthetic
+data. The careful balance between D and G Loss is crucial
+for the GAN to reach equilibrium, where the Generator pro-
+duces high-quality synthetic samples, and the Discriminator
+struggles to differentiate between real and generated data.
+3.5.3.7 Adversarial training Adversarial Training is a cor-
+nerstone in GAN, involving an ongoing dynamic interaction
+between the G and D. The Generator continually reﬁnes its
+ability to create realistic synthetic samples, challenging the
+Discriminator to distinguish between real and generated data.
+Simultaneously, the Discriminator evolves to accurately clas-
+sify samples, prompting an iterative reﬁnement process. This
+delicate balancing act between the two components continues
+until a state of equilibrium is reached, where the Generator
+generates convincing samples, and the Discriminator strug-
+gles to discern between real and synthetic data. Adversarial
+Training is pivotal for achieving the GAN’s goal of producing
+high-quality, realistic synthetic data.
+3.5.3.8 Evaluation The Evaluation phase, in the context of
+a GAN, is a pivotal step aimed at assessing the GAN’s per-
+formance on a distinct dataset, different from the one used
+during training. This process is essential for determining
+the GAN’s ability to effectively classify between real and
+AI-generated human faces in real-world scenarios. Utilizing
+various performance metrics such as Sensitivity, Speciﬁcity,
+Accuracy, Positive Predictive V alue (PPV), Negative Predic-
+tive V alue (NPV), False Positive Rate (FPR), False Negative
+Rate (FNR), and False Discovery Rate (FDR), the GAN
+undergoes scrutiny to gauge its generalization capability and
+discriminate between diverse and unseen data. The overall
+research objective is to validate the GAN’s effectiveness, reli-
+ability, and ethical considerations for accurate classiﬁcation
+in real-world scenarios.
+4 Results and discussion
+This preliminary research considers four traditional CNN
+techniques for identifying real and AI-generated human
+faces: ResNet-50, VGG-16, GoogleNet, and AlexNet. The
+reason for considering CNN techniques is that these methods
+are capable of extracting features from given images and fur-
+ther utilizing them for classiﬁcation. The feature extraction
+capabilities embedded within the CNN architecture, com-
+bined with the ability to learn discriminative features directly
+from data, make CNNs a powerful and advantageous choice
+for classifying real and AI-generated human faces compared
+to using separate algorithms for feature extraction.
+In subsequent research, we consider the extracted fea-
+tures from CNN techniques and further utilize them as input
+for classiﬁcation techniques such as GAN, General Regres-
+sion Neural Network (GRNN), Artiﬁcial Neural Network
+(ANN), and Radial Basis Neural Network (RBNN). The
+results demonstrate performance improvement, prompting
+further research to optimally conﬁgure the top-performing
+technique.
+Eventually, the research integrates optimization tech-
+niques to conﬁgure the hyperparameters of GAN for perfor-
+mance improvement. The optimization techniques involved
+in this process include LOA, Grey Wolf Optimization
+(GWO), Cat Swarm Optimization (CSO), and Particle
+Swarm Optimization (PSO).
+The research considers eight performance evaluation met-
+rics, namely Accuracy, False Discovery Rate (FDR), False
+Negative Rate (FNR), False Positive Rate (FPR), Negative
+Predictive V alue (NPV), Positive Predictive V alue (PPV),
+123
+
+--- PDF PAGE 11 ---
+Signal, Image and Video Processing (2024) 18:7921–7938 7931
+Fig. 7 performance comparison
+of distinguish real and
+AI-generated human faces
+through CNN techniques
+Table 1 Metrics to evaluate the
+performance of CNN model Techniques TP TN FP FN Total images
+ResNet50 44 44 6 6 100
+VGG 16 43 45 5 7 100
+Google net 42 41 9 8 100
+Alex net 40 40 10 10 100
+123
+
+--- PDF PAGE 12 ---
+7932 Signal, Image and Video Processing (2024) 18:7921–7938
+Fig. 8 Receiver operating characteristic for CNN techniques
+Sensitivity, and Speciﬁcity, to assess the effectiveness of
+the employed techniques in classifying human faces and
+AI-generated faces. Additionally, Receiver Operating Char-
+acteristic (ROC) is considered to exhibit the performance of
+employed techniques. A confusion matrix is also employed
+in this research to showcase the performance of the proposed
+method.
+4.1 Distinguish real and AI-generated human faces
+through CNN techniques
+The results of the face classiﬁcation task, aimed at distin-
+guishing between real and AI-generated human faces, reveal
+varying performances among the four different techniques:
+ResNet50, VGG 16, Google Net, and AlexNet. ResNet50
+and VGG 16 demonstrated strong and balanced performance,
+achieving an overall accuracy of 88%. ResNet50 exhibited
+equal sensitivity and speciﬁcity at 88%, while VGG 16 show-
+cased higher speciﬁcity (90%) but with a slightly lower
+sensitivity of 86%. Both models maintained low false positive
+and FNR, indicating a robust ability to discern real and AI-
+generated faces. Google Net displayed a balanced but slightly
+lower accuracy of 83%, with sensitivity and speciﬁcity at
+84% and 82%, respectively. The model, however, showed
+a relatively higher false positive rate compared to ResNet50
+and VGG 16. In contrast, AlexNet presented the lowest over-
+all accuracy at 80%, with equal sensitivity and speciﬁcity of
+80%. The model demonstrated higher false positive and FNR,
+suggesting potential challenges in accurately distinguishing
+between the real and AI-generated human faces. Figure 7
+exhibits the performance comparison of distinguish Real and
+AI-generated human faces through CNN techniques. Table 1
+shows the performance evaluation matrices for four different
+CNN models.
+4.2 Receiver operating characteristic analysis
+for CNN techniques
+The Receiver Operating Characteristic (ROC) analysis for
+the given Fig. 8 reveals the discrimination performance of
+different techniques namely ResNet50, VGG 16, Google
+Net, and AlexNet in distinguishing real and AI-generated
+human faces. ResNet50 and VGG16 exhibit strong ROC
+curves, showcasing high sensitivity at 88% and 86%, respec-
+tively, while maintaining relatively low false positive rates
+(FPR) at 12% and 10%, respectively. Google Net follows
+closely with 84% sensitivity and 18% FPR, indicating a bal-
+anced trade-off. AlexNet, though with a lower sensitivity
+of 80%, demonstrates a 20% FPR. In general, ROC curves
+for ResNet50 and VGG 16 are expected to be closer to the
+upper-left corner, signifying superior discriminatory abil-
+ity, while Google Net and AlexNet’s curves would illustrate
+their respective trade-offs between sensitivity and FPR at dis-
+similar decision thresholds. The area under the ROC curve
+(AUC-ROC) for each model quantiﬁes its overall perfor-
+mance, with a higher AUC-ROC indicating more effective
+discrimination.
+4.3 Distinguish real and AI-generated human faces
+through traditional approach
+The input for these classiﬁcation techniques comprises the
+features extracted from ResNet-50, used to discern between
+real and AI-generated images. In the comprehensive compar-
+ison of the four techniques GAN, GRNN, ANN, and RBNN
+evaluating their performance in distinguishing between real
+and AI-generated human faces shown in Fig. 9, GAN stands
+out with robust results, achieving an accuracy of 89%.
+This was accomplished through a balanced combination
+of high sensitivity (88%) and speciﬁcity (90%). Following
+closely, GRNN demonstrates strong and balanced perfor-
+mance, boasting an accuracy of 87%. Meanwhile, ANN
+maintains consistency in accuracy at 86%, showing com-
+parable but slightly lower sensitivity and speciﬁcity. On the
+other hand, RBNN exhibits a lower overall accuracy of 78%,
+marked by diminished sensitivity and speciﬁcity. Notably,
+GAN and GRNN excel in minimizing false positives and
+false negatives, emphasizing their effectiveness in accurate
+classiﬁcation. Table 2 displays the performance assessment
+matrices for four distinct classical classiﬁcation models. The
+optimal technique to utilize will rely on the particular needs
+of the application and the intended trade-off between sensi-
+tivity and speciﬁcity.
+123
+
+--- PDF PAGE 13 ---
+Signal, Image and Video Processing (2024) 18:7921–7938 7933
+Fig. 9 Performance comparison
+of distinguish real and
+AI-generated human faces
+through traditional approach
+Table 2 Metrics to evaluate the
+performance of traditional model Techniques TP TN FP FN Total images
+GAN 44 45 5 6 100
+GRNN 43 44 6 7 100
+ANN 43 43 7 7 100
+RBNN 38 40 10 12 100
+123
+
+--- PDF PAGE 14 ---
+7934 Signal, Image and Video Processing (2024) 18:7921–7938
+4.4 Receiver operating characteristic analysis
+for traditional techniques
+The ROC analysis for the presented Fig. 10, encompass-
+ing various classiﬁcation techniques including GAN, GRNN,
+ANN, and RBNN, provides insights into their discrimination
+capabilities for distinguishing between real and AI-generated
+images. Each technique’s ROC curve showcases the trade-
+off between sensitivity (the ability to correctly identify real
+images) and the false positive rate (FPR, indicating the mis-
+classiﬁcation of AI-generated images as real) at different
+decision thresholds. GAN exhibits a strong ROC curve with
+high sensitivity (88%) and speciﬁcity (90%), indicating an
+effective discrimination between the two classes. GRNN
+closely follows, demonstrating a well-balanced performance
+with 87% accuracy. ANN maintains a consistent accuracy of
+86%, while RBNN exhibits a lower overall accuracy of 78%.
+The ROC curves for these techniques visualize their ability
+to minimize both false positives and false negatives, provid-
+ing valuable insights into their performance across different
+classiﬁcation thresholds.
+4.5 Distinguish real and AI-generated human faces
+through optimally configured GAN
+In a comprehensive evaluation of various GAN models
+employing different optimization algorithms LOA, CSO,
+GWO, and PSO, the distinct performance characteristics
+emerge in Fig. 11. GAN-LOA excels with a remarkable
+sensitivity of 96%, speciﬁcity of 94%, and an overall accu-
+racy of 95%, demonstrating a robust ability to distinguish
+between real and AI-generated images. GAN-CSO follows
+closely with a balanced sensitivity and speciﬁcity, yield-
+ing an accuracy of 93%. GAN-GWO and GAN-PSO both
+maintain competitive performances, achieving accuracies
+of 91% and 90%, respectively. The overall GAN model,
+combining results from these variants, exhibits strong dis-
+crimination capabilities, attaining an accuracy of 89% with
+a well-balanced trade-off between sensitivity and speciﬁcity.
+Notably, all GAN models minimize false positives and false
+negatives effectively, emphasizing their collective efﬁcacy in
+image classiﬁcation tasks. The optimal choice among these
+models depends on speciﬁc application requirements and the
+desired balance between sensitivity and speciﬁcity. Table 3
+displays the performance evaluation metrics for optimally
+conﬁgured GAN models through optimization techniques.
+4.6 Receiver operating characteristic (ROC) analysis
+for optimally configured GAN techniques
+The ROC analysis for the diverse GAN models employing
+distinct optimization algorithms LOA, CSO, GWO, PSO,
+Fig. 10 Receiver operating characteristic from traditional approach
+and the overarching GAN reveals nuanced performance char-
+acteristics in distinguishing between real and AI-generated
+images shown in Fig. 12. GAN-LOA stands out with an
+exceptional ROC curve, boasting a high sensitivity of 96%
+and speciﬁcity of 94%, indicative of its superior ability to
+accurately classify both classes. GAN-CSO follows suit with
+a robust ROC curve, demonstrating a balanced sensitivity
+of 94% and speciﬁcity of 92%. GAN-GWO and GAN-
+PSO exhibit competitive ROC curves, balancing sensitivity
+and speciﬁcity at 92%, 90% and 90%, 90%, respectively.
+The overall GAN model showcases a strong ROC curve,
+achieving a balance between sensitivity (88%) and speci-
+ﬁcity (90%). These curves collectively illustrate the trade-off
+between true positive and false positive rates, providing
+valuable insights into the models’ discrimination capabili-
+ties across different decision thresholds. The choice of the
+most suitable GAN model hinges on speciﬁc application
+requirements and the preferred balance between sensitivity
+and speciﬁcity.
+4.7 Receiver operating characteristic analysis
+for proposed approach
+See Fig. 12.
+4.8 Confusion matrix
+The confusion matrix provided encapsulates the performance
+of a binary classiﬁcation model in distinguishing between
+AI-generated and real faces, as illustrated in Fig. 13.I n
+123
+
+--- PDF PAGE 15 ---
+Signal, Image and Video Processing (2024) 18:7921–7938 7935
+Fig. 11 performance comparison
+of distinguish real and
+AI-generated human faces
+through optimally conﬁgured
+GAN
+this matrix, the diagonal elements reveal instances of cor-
+rect predictions, with 47 AI-generated faces and 48 real
+faces accurately classiﬁed. The off-diagonal elements pro-
+vide insights into misclassiﬁcations, including 3 cases where
+AI-generated faces were erroneously predicted as real and
+2 instances where real faces were mistakenly classiﬁed as
+AI-generated. This information is instrumental in computing
+various evaluation metrics. Precision, calculated as TP/(TP
++ FP), signiﬁes the proportion of correctly predicted real
+faces out of all instances predicted as real, while recall, com-
+puted as TP/(TP + FN), measures the fraction of real faces
+correctly identiﬁed out of all actual real faces. The overall
+accuracy of the model, expressed as (TP + TN)/(TP + TN
++ FP + FN), reﬂects the proportion of correctly classiﬁed
+123
+
+--- PDF PAGE 16 ---
+7936 Signal, Image and Video Processing (2024) 18:7921–7938
+Table 3 Metrics to evaluate the
+performance of optimally
+conﬁgured GAN model
+Techniques TP TN FP FN Total images
+GAN-LOA 48 47 3 2 100
+GAN-CSO 47 46 4 3 100
+GAN-GWO 46 45 5 4 100
+GAN-PSO 45 45 5 5 100
+GAN 44 45 5 6 100
+Fig.12 ROC for optimally conﬁgured GAN with optimization tech-
+niques
+Fig. 13 Confusion matrix for the proposed LOA conﬁgured GAN
+instances across both classes. This comprehensive analysis
+aids in a nuanced understanding of the model’s strengths and
+areas for improvement in discerning between AI-generated
+and real faces.
+5 Conclusion
+The strides in AI technology, particularly the development of
+realistic human faces through deep-fake techniques, present
+considerable challenges in accurately discerning between
+real and AI-generated faces. This underscores the neces-
+sity for robust classiﬁcation methods, ensuring the ethical
+and responsible deployment of such technology. Tradi-
+tional approaches face difﬁculties in distinguishing between
+authentic and AI-generated faces, magnifying potential risks
+in security, identity veriﬁcation, and misinformation. This
+study addressed these challenges by designing an opti-
+mally conﬁgured GAN, surpassing current limitations and
+providing a robust classiﬁer for accurately distinguishing
+real human face from Ai-generated human faces images.
+The results, with an impressive 95% accuracy in distin-
+guishing between real and AI-generated faces, afﬁrm the
+effectiveness of the proposed GAN model. Future research
+directions include enhancing generalizability across diverse
+datasets and face types, exploring internal decision-making
+mechanisms for interpretability, and developing real-time
+face classiﬁcation for live video streams. These advance-
+ments will expand the model’s impact, advancing the ethical
+deployment of AI, reinforcing security and identity veriﬁ-
+cation measures, countering misinformation, and ultimately
+solidifying public trust in the responsible use of this potent
+technology.
+Author contributions Dr.G.Kalaimani: Contributed to the conceptual-
+ization and design of the research, data analysis, and writing of the
+introduction and methodology sections. Dr.G.Kavitha: Conducted data
+collection and contributed to data analysis and interpretation. Assisted
+in writing the results section. Selvan Chinnaiyan: Conducted statistical
+analysis and wrote the discussion section. Srikanth Mylapalli: Con-
+tributed to the conceptualization and design of the research, assisted
+in data collection, and reviewed and edited the manuscript. All authors
+have read and approved the ﬁnal version of the manuscript.
+Funding The authors received no ﬁnancial support for the research,
+authorship, and/or publication of this article.
+123
+
+--- PDF PAGE 17 ---
+Signal, Image and Video Processing (2024) 18:7921–7938 7937
+Declarations
+Conﬂict of interests The authors declared no potential conﬂicts of inter-
+est with respect to the research, authorship, and/or publication of this
+article.
+References
+1. Alqahtani, H., Kavakli-Thorne, M., Kumar, G.: Applications of
+generative adversarial networks (gans): An updated review. Arch
+Comput Methods Eng 28, 525–552 (2021). https://doi.org/10.1007/
+s11831-019-09388-y
+2. Baraheem, S.S., Nguyen, T.V .: AI vs. AI: can AI detect AI-
+Generated images? J. Imaging 9(10), 199 (2023). https://doi.org/
+10.3390/jimaging9100199
+3. Caramihale, T., Popescu, D., Ichim, L.: Emotion classiﬁca-
+tion using a tensorﬂow generative adversarial network imple-
+mentation. Symmetry 10(9), 414 (2018). https://doi.org/10.3390/
+sym10090414
+4. Caporusso, N., Zhang, K., Carlson, G., Jachetta, D., Patchin,
+D., Romeiser, S., V aughn, N., Walters, A.: User discrimina-
+tion of content produced by generative adversarial networks. In
+Human Interaction and Emerging Technologies: Proceedings of
+the 1st International Conference on Human Interaction and Emerg-
+ing Technologies (IHIET 2019) 22–24, Nice, France, 725–730
+Springer International Publishing, 2020. (2019) https://doi.org/10.
+1007/978-3-030-25629-6_113
+5. Dang, L.M., Hassan, S.I., Im, S., Lee, J., Lee, S., Moon, H.: Deep
+learning based computer generated face identiﬁcation using con-
+volutional neural network. Appl. Sci. 8(12), 2610 (2018). https://
+doi.org/10.3390/app8122610
+6. Dehghani, M., Bektemyssova, G., Montazeri, Z., Shaikemelev,
+G., Malik, O.P ., Dhiman, G.: Lyrebird optimization algorithm: a
+new bio-inspired metaheuristic algorithm for solving optimization
+problems. Biomimetics 8(6), 507 (2023). https://doi.org/10.3390/
+biomimetics8060507
+7. Devi, A.G., Thota, A., Nithya, G., Majji, S., Gopatoti, A., Dhava-
+mani, L.: Advancement of Digital Image Steganography using
+Deep Convolutional Neural Networks. In 2022 International Inter-
+disciplinary Humanitarian Conference for Sustainability (IIHC)
+250–254 IEEE, (2022) https://doi.org/10.1109/IIHC55949.2022.
+10060230
+8. Guarnera, L., Giudice, O., Guarnera, F., Ortis, A., Puglisi, G., Para-
+tore, A.: The face deepfake detection challenge. J. Imaging 8(10),
+263 (2022). https://doi.org/10.3390/jimaging8100263
+9. Khoo, B., Phan, R.C.W., Lim, C.H.: Deepfake attribution: On
+the source identiﬁcation of artiﬁcially generated images. Wiley
+Interdisciplinary Reviews: Data Min Knowl Discov 12(3), e1438
+(2022). https://doi.org/10.1002/widm.1438
+10. Kong, C., Chen, B., Li, H., Wang, S., Rocha, A., Kwong, S.:
+Detect and locate: Exposing face manipulation by semantic-and
+noise-level telltales. IEEE Trans. Inf. Foren. Secur. 17, 1741–1756
+(2022). https://doi.org/10.1109/TIFS.2022.3169921
+11. Kong, C., Chen, B., Yang, W., Li, H., Chen, P ., Wang, S.:
+Appearance matters, so does audio: Revealing the hidden face
+via cross-modality transfer. IEEE Trans. Circ. Syst. Vid. Tech-
+nol. 32(1), 423–436 (2021). https://doi.org/10.1109/TCSVT.2021.
+3057457
+12. Kong, C., Li, H., Wang, S.: August. Enhancing general face forgery
+detection via vision transformer with low-rank adaptation. In 2023
+IEEE 6th International Conference on Multimedia Information
+Processing and Retrieval (MIPR) 102–107 IEEE. (2023) https://
+doi.org/10.1109/MIPR59079.2023.00033
+13. Kong, C., Wang, S., Li, H.: Digital and physical face attacks:
+Reviewing and one step further. APSIPA Trans. Signal. Inf Pro-
+cess. 10(1561/116), 00000069 (2022)
+14. Kong, C., Zheng, K., Wang, S., Rocha, A., Li, H.: Beyond the
+pixel world: a novel acoustic-based face anti-spooﬁng system for
+smartphones. IEEE Trans. Inf. Foren. Secur. 17, 3238–3253 (2022).
+https://doi.org/10.1109/TIFS.2022.3202115
+15. Korshunov, P ., Marcel, S.: Deepfakes: a new threat to face recogni-
+tion? assessment and detection. arXiv preprint arXiv:1812.08685
+(2018) https://doi.org/10.48550/arXiv.1812.08685
+16. Li, B., Lima, D.: Facial expression recognition via ResNet-50. Int J
+Cogn Comput Eng 2, 57–64 (2021). https://doi.org/10.1016/j.ijcce.
+2021.02.002
+17. Luo, A., Kong, C., Huang, J., Hu, Y ., Kang, X., Kot, A.C.: Beyond
+the prior forgery knowledge: mining critical clues for general face
+forgery detection. IEEE Trans. Inf. Foren Secur. 19, 1168–1182
+(2023). https://doi.org/10.1109/TIFS.2023.3332218
+18. Man, K., Chahl, J.: A review of synthetic image data and its use in
+computer vision. J. Imaging 8(11), 310 (2022). https://doi.org/10.
+3390/jimaging8110310
+19. Miao, C., Tan, Z., Chu, Q., Liu, H., Hu, H., Y u, N.: F 2 trans: High-
+frequency ﬁne-grained transformer for face forgery detection. IEEE
+Trans Inf Foren Secur 18, 1039–1051 (2023). https://doi.org/10.
+1109/TIFS.2022.3233774
+20. Mirsky, Y ., Lee, W.: The creation and detection of deepfakes: a
+survey. ACM Comput. Surv (CSUR) 54(1), 1–41 (2021). https://
+doi.org/10.1145/3425780
+21. Meyer, D.W.: Find the Real: A Study of Individuals’ Abil-
+ity to Differentiate Between Authentic Human Faces and
+Artiﬁcial-Intelligence Generated Faces. In International Confer-
+ence on Human-Computer Interaction 655–662 Cham: Springer
+Nature Switzerland. (2022) https://doi.org/10.1007/978-3-031-
+19682-9_83
+22. Monkam, G., Yan, J.: Digital image forensic analyzer to detect AI-
+generated fake images. In 2023 8th International Conference on
+Automation, Control Robot Eng (CACRE) 366–373 IEEE, (2023)
+https://doi.org/10.1109/CACRE58689.2023.10208613
+23. Moshel, M.L., Robinson, A.K., Carlson, T.A., Grootswagers, T.:
+Are you for real? Decoding realistic AI-generated faces from neu-
+ral activity. Vis Res 199, 108079 (2022). https://doi.org/10.1016/j.
+visres.2022.108079
+24. Pan, Z., Ren, Y ., Zhang, X.: Low-complexity fake face detection
+based on forensic similarity. Multimed Syst 27, 353–361 (2021).
+https://doi.org/10.1007/s00530-021-00756-y
+25. Partadiredja, R.A., Serrano, C.E., Ljubenkov, D.: AI or human:
+the socio-ethical implications of AI-generated media content. In
+2020 13th CMI Conference on Cybersecurity and Privacy (CMI)-
+Digital Transformation-Potentials and Challenges (51275) 1–6
+IEEE, (2020) https://doi.org/10.1109/CMI51275.2020.9322673
+26. Pataranutaporn, P ., Danry, V ., Leong, J., Punpongsanon, P ., Novy,
+D., Maes, P ., Sra, M.: AI-generated characters for support-
+ing personalized learning and well-being. Nat Mac Intell 3(12),
+1013–1022 (2021). https://doi.org/10.1038/s42256-021-00417-9
+27. Qian, Y ., Yin, G., Sheng, L., Chen, Z., Shao, J.: Thinking in fre-
+quency: Face forgery detection by mining frequency-aware clues.
+In European conference on computer vision (86–103). Cham:
+Springer International Publishing. (2020) https://doi.org/10.1007/
+978-3-030-58610-2_6
+28. Quach, L.D., Quoc, N.P ., Thi, N.H., Tran, D.C., Hassan, M.F.:
+Using surf to improve resnet-50 model for poultry disease recogni-
+tion algorithm. In 2020 International Conference on Computational
+Intelligence (ICCI) 317–321 IEEE, (2020) https://doi.org/10.1109/
+ICCI51257.2020.9247698
+29. Senapati, B., Talburt, J.R., Naeem, A.B., Batthula, V .J.R.: Trans-
+fer learning based models for food detection using ResNet-50.
+In 2023 IEEE International Conference on Electro Information
+123
+
+--- PDF PAGE 18 ---
+7938 Signal, Image and Video Processing (2024) 18:7921–7938
+Technology (eIT) 224–229 IEEE, (2023) https://doi.org/10.1109/
+eIT57321.2023.10187288
+30. Shen, B., RichardWebster, B., O’Toole, A., Bowyer, K, Scheirer,
+W.J.: A study of the human perception of synthetic faces. In 2021
+16th IEEE International Conference on Automatic Face and Ges-
+ture Recognition (FG 2021) 1–8 IEEE (2021) https://doi.org/10.
+1109/FG52635.2021.9667066
+31. Sun, K., Yao, T., Chen, S., Ding, S., Li, J., Ji, R.: Dual con-
+trastive learning for general face forgery detection. Proc AAAI
+Conf Artif Intell 36(2), 2316–2324 (2022). https://doi.org/10.1609/
+aaai.v36i2.20130
+32. Tolosana, R., V era-Rodriguez, R., Fierrez, J., Morales, A., Ortega-
+Garcia, J.: Deepfakes and beyond: a survey of face manipulation
+and fake detection. Inf Fusion 64, 131–148 (2020). https://doi.org/
+10.1016/j.inffus.2020.06.014
+33. V erdoliva, L.: Media forensics and deepfakes: an overview. IEEE J
+Sel Top Signal Process 14(5), 910–932 (2020). https://doi.org/10.
+1109/JSTSP .2020.3002101
+34. V oss, J.L., Cohen, N.J.: Hippocampal-cortical contributions to
+strategic exploration during perceptual discrimination. Hippocam-
+pus 27(6), 642–652 (2017). https://doi.org/10.1002/hipo.2271
+35. Wang, X., Guo, H., Hu, S., Chang, M.C., Lyu, S.: Gan-
+generated faces detection: A survey and new perspectives. arXiv
+preprint arXiv:2202.07145 (2022) https://doi.org/10.48550/arXiv.
+2202.07145
+36. Whittaker, L., Kietzmann, T.C., Kietzmann, J., Dabirian, A.: All
+around me are synthetic faces”: the mad world of AI-generated
+media. IT Prof 22(5), 90–99 (2020). https://doi.org/10.1109/MITP .
+2020.2985492
+37. Yang, J., Xiao, S., Li, A., Lan, G., Wang, H.: Detecting fake images
+by identifying potential texture difference. Future Gener Comput
+Syst 125, 127–135 (2021). https://doi.org/10.1016/j.future.2021.
+06.043
+38. Yegemberdiyeva, G., Amirgaliyev, B.: Study of AI Generated and
+Real Face Perception. In 2021 IEEE International Conference on
+Smart Information Systems and Technologies (SIST) 1–6 IEEE,
+(2021) https://doi.org/10.1109/SIST50301.2021.9465908
+39. Zhang, X., Ghorbani, A.A.: an overview of online fake news: char-
+acterization, detection, and discussion. Inf. Process. Manage. 57(2),
+102025 (2020). https://doi.org/10.1016/j.ipm.2019.03.004
+Publisher’s Note Springer Nature remains neutral with regard to juris-
+dictional claims in published maps and institutional afﬁliations.
+Springer Nature or its licensor (e.g. a society or other partner) holds
+exclusive rights to this article under a publishing agreement with the
+author(s) or other rightsholder(s); author self-archiving of the accepted
+manuscript version of this article is solely governed by the terms of such
+publishing agreement and applicable law.
+123

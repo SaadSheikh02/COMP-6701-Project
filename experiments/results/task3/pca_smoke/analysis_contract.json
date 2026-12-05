@@ -1,0 +1,184 @@
+{
+  "train_per_class": 20,
+  "valid_per_class": 20,
+  "seed": 42,
+  "models": {
+    "default": {
+      "format": "raw_head_state_dict",
+      "hidden_widths": [
+        512,
+        256
+      ],
+      "input_dim": 2048,
+      "output_dim": 1,
+      "activation": "LeakyReLU(0.2), Sigmoid",
+      "sha256": "0b18bcf7ee86d97cceb29f0eb44a9f669d9b8d5cff7879550c147518b2463368",
+      "parameter_shapes": {
+        "model.0.weight": [
+          512,
+          2048
+        ],
+        "model.0.bias": [
+          512
+        ],
+        "model.2.weight": [
+          256,
+          512
+        ],
+        "model.2.bias": [
+          256
+        ],
+        "model.4.weight": [
+          1,
+          256
+        ],
+        "model.4.bias": [
+          1
+        ]
+      }
+    },
+    "train_500": {
+      "format": "raw_head_state_dict",
+      "hidden_widths": [
+        512,
+        256
+      ],
+      "input_dim": 2048,
+      "output_dim": 1,
+      "activation": "LeakyReLU(0.2), Sigmoid",
+      "sha256": "11edb34ce0893250ea081a03d1ce1383ecf8e2ca605b4a9c1a0c58fcb6e4f29c",
+      "parameter_shapes": {
+        "model.0.weight": [
+          512,
+          2048
+        ],
+        "model.0.bias": [
+          512
+        ],
+        "model.2.weight": [
+          256,
+          512
+        ],
+        "model.2.bias": [
+          256
+        ],
+        "model.4.weight": [
+          1,
+          256
+        ],
+        "model.4.bias": [
+          1
+        ]
+      }
+    },
+    "train_500_loa": {
+      "format": "raw_head_state_dict",
+      "hidden_widths": [
+        128
+      ],
+      "input_dim": 2048,
+      "output_dim": 1,
+      "activation": "LeakyReLU(0.2), Sigmoid",
+      "sha256": "03be4744d0a6d7f615747e9a4eefaf632f580c37417bf054aed62cb7aa36b857",
+      "parameter_shapes": {
+        "model.0.weight": [
+          128,
+          2048
+        ],
+        "model.0.bias": [
+          128
+        ],
+        "model.2.weight": [
+          1,
+          128
+        ],
+        "model.2.bias": [
+          1
+        ]
+      }
+    },
+    "task2_quick_size_000050_seed_42": {
+      "format": "raw_head_state_dict",
+      "hidden_widths": [
+        128
+      ],
+      "input_dim": 2048,
+      "output_dim": 1,
+      "activation": "LeakyReLU(0.2), Sigmoid",
+      "sha256": "e774bcf70d932a558424104750e21e05d0fa376e34b55cbf17bc531ff5525796",
+      "parameter_shapes": {
+        "model.0.weight": [
+          128,
+          2048
+        ],
+        "model.0.bias": [
+          128
+        ],
+        "model.2.weight": [
+          1,
+          128
+        ],
+        "model.2.bias": [
+          1
+        ]
+      }
+    },
+    "task2_quick_size_000100_seed_42": {
+      "format": "raw_head_state_dict",
+      "hidden_widths": [
+        128
+      ],
+      "input_dim": 2048,
+      "output_dim": 1,
+      "activation": "LeakyReLU(0.2), Sigmoid",
+      "sha256": "c6da43534c79addc641f6ec16f5e28932c89b243d166bb4a85119fb2b8dd1c23",
+      "parameter_shapes": {
+        "model.0.weight": [
+          128,
+          2048
+        ],
+        "model.0.bias": [
+          128
+        ],
+        "model.2.weight": [
+          1,
+          128
+        ],
+        "model.2.bias": [
+          1
+        ]
+      }
+    },
+    "task2_quick_size_000500_seed_42": {
+      "format": "raw_head_state_dict",
+      "hidden_widths": [
+        128
+      ],
+      "input_dim": 2048,
+      "output_dim": 1,
+      "activation": "LeakyReLU(0.2), Sigmoid",
+      "sha256": "af15ef07f68846860ab1cad77b2cd0bcfd3bb61dca96af0cba9df66a5ad61800",
+      "parameter_shapes": {
+        "model.0.weight": [
+          128,
+          2048
+        ],
+        "model.0.bias": [
+          128
+        ],
+        "model.2.weight": [
+          1,
+          128
+        ],
+        "model.2.bias": [
+          1
+        ]
+      }
+    }
+  },
+  "manifest_hash": "248507324bb74571431ce99aa524c312181e044482e92aab19d8371857e71d28",
+  "variance_target": 0.95,
+  "silhouette_per_class": 10,
+  "source_sha256": "0259750e74c621bcc08facb2a2f22810d4602e287cc99348ec3d95f49da1694b",
+  "device": "mps"
+}

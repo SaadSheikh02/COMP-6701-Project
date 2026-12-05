@@ -1,0 +1,113 @@
+% Generated from verified output files; see experiment_manifest.csv.
+\newcommand{\DatasetTable}{%
+\begin{table}[htbp]\centering\small
+\caption{Verified directory/CSV inventory; these counts do not establish identity disjointness.}\label{tab:dataset}
+\resizebox{\linewidth}{!}{\begin{tabular}{llll}
+\toprule
+Split & Real & Fake & Total \\ \midrule
+train & 50000 & 50000 & 100000 \\
+valid & 10000 & 10000 & 20000 \\
+test & 10000 & 10000 & 20000 \\
+\bottomrule\end{tabular}}
+\par\smallskip\footnotesize Source: \path{../dataset_audit.json}
+\end{table}}
+\newcommand{\LearningCurveTable}{%
+\begin{table}[htbp]\centering\small
+\caption{Task 2 quick validation results: seed 42, matched 100 updates, 200 validation images. One-seed SD is undefined.}\label{tab:curve}
+\resizebox{\linewidth}{!}{\begin{tabular}{llllllll}
+\toprule
+Train/class & Train total & Train acc (\%) & Valid acc (\%) & ROC-AUC & F1 & Epochs & Across-seed SD \\ \midrule
+50 & 100 & 95.00 & 69.00 & 0.7651 & 0.6353 & 50.000 & NA (one seed) \\
+100 & 200 & 89.00 & 69.50 & 0.7707 & 0.6738 & 25.000 & NA (one seed) \\
+500 & 1000 & 77.10 & 73.00 & 0.7854 & 0.7128 & 6.256 & NA (one seed) \\
+\bottomrule\end{tabular}}
+\par\smallskip\footnotesize Source: \path{../results/task2/quick/steps/completed_runs.csv}
+\end{table}}
+\newcommand{\FinalTestTable}{%
+\begin{table}[htbp]\centering\small
+\caption{Frozen historical test cohort: 20,000 images. Intervals are image-level bootstrap, not training-seed uncertainty.}\label{tab:final}
+\resizebox{\linewidth}{!}{\begin{tabular}{lllllll}
+\toprule
+Model & Accuracy (\%) & 95\% CI (\%) & F1 & ROC-AUC & PR-AUC & BCE \\ \midrule
+A & 80.890 & [80.340, 81.415] & 0.8055 & 0.8883 & 0.8875 & 1.2555 \\
+B & 81.040 & [80.485, 81.565] & 0.8069 & 0.8892 & 0.8890 & 0.5436 \\
+C & 93.735 & [93.405, 94.065] & 0.9362 & 0.9850 & 0.9861 & 0.1723 \\
+\bottomrule\end{tabular}}
+\par\smallskip\footnotesize Source: \path{../results/final_evaluation/model_comparison.csv}
+\end{table}}
+\newcommand{\StatisticsTable}{%
+\begin{table}[htbp]\centering\small
+\caption{Historical paired accuracy contrasts. Raw floating underflow is not mathematical zero; precise tails are retained in the original outputs.}\label{tab:stats}
+\resizebox{\linewidth}{!}{\begin{tabular}{lllll}
+\toprule
+Contrast & Accuracy delta (pp) & Paired 95\% CI (pp) & Error reduction (\%) & Holm McNemar p \\ \midrule
+B - A & +0.150 & [-0.080, +0.365] & +0.785 & 0.201679 \\
+C - A & +12.845 & [+12.280, +13.415] & +67.216 & Underflow; see log-p CSV \\
+C - B & +12.695 & [+12.150, +13.265] & +66.957 & Underflow; see log-p CSV \\
+\bottomrule\end{tabular}}
+\par\smallskip\footnotesize Source: \path{../results/final_evaluation/statistical_comparison.csv}
+\end{table}}
+\newcommand{\SliceTable}{%
+\begin{table}[htbp]\centering\small
+\caption{Validation fidelity of actual-head restrictions to the shared two-PC plane; these are not full boundaries.}\label{tab:slice}
+\resizebox{\linewidth}{!}{\begin{tabular}{lllll}
+\toprule
+Model & Agreement (\%) & Probability MAE & Original acc (\%) & 2D slice acc (\%) \\ \midrule
+A & 53.100 & 0.4538 & 81.925 & 54.325 \\
+B & 53.125 & 0.4037 & 82.300 & 54.375 \\
+C & 49.600 & 0.4760 & 93.225 & 51.225 \\
+\bottomrule\end{tabular}}
+\par\smallskip\footnotesize Source: \path{../results/task3/decision_boundary/boundary_fidelity.csv}
+\end{table}}
+\newcommand{\MarginTable}{%
+\begin{table}[htbp]\centering\small
+\caption{Original-logit margins on 4,000 validation images. Low confidence means maximum class probability below 0.6.}\label{tab:margins}
+\resizebox{\linewidth}{!}{\begin{tabular}{lllll}
+\toprule
+Model & Negative margin (\%) & Low confidence (\%) & Median margin & Confidence on errors \\ \midrule
+A & 18.075 & 2.800 & 8.4174 & 0.9036 \\
+B & 17.700 & 5.325 & 3.5067 & 0.8160 \\
+C & 6.775 & 2.375 & 6.5834 & 0.8079 \\
+\bottomrule\end{tabular}}
+\par\smallskip\footnotesize Source: \path{../results/task3/margin_analysis/margin_metrics.csv}
+\end{table}}
+\newcommand{\AblationPlanTable}{%
+\begin{table}[htbp]\centering\small
+\caption{Preregistered OFAT configurations. No scientific ablation effect has been measured.}\label{tab:ablation}
+\resizebox{\linewidth}{!}{\begin{tabular}{llllll}
+\toprule
+Configuration & LR & Batch/class & Decay & Hidden widths & Result \\ \midrule
+baseline & 0.0002 & 64 & 0 & 512,256 & Pending; not measured \\
+learning rate only & 6.558e-05 & 64 & 0 & 512,256 & Pending; not measured \\
+batch size only & 0.0002 & 32 & 0 & 512,256 & Pending; not measured \\
+weight decay only & 0.0002 & 64 & 1e-05 & 512,256 & Pending; not measured \\
+architecture only & 0.0002 & 64 & 0 & 128 & Pending; not measured \\
+complete LOA & 6.558e-05 & 32 & 1e-05 & 128 & Pending; not measured \\
+\bottomrule\end{tabular}}
+\par\smallskip\footnotesize Source: \path{../results/ablation/ablation_plan.json}
+\end{table}}
+\newcommand{\TimingTable}{%
+\begin{table}[htbp]\centering\small
+\caption{Single local M1/MPS timing on 20,000 images; shared backbone is included in each standalone estimate.}\label{tab:timing}
+\resizebox{\linewidth}{!}{\begin{tabular}{lllll}
+\toprule
+Model & Head parameters & Shared backbone (s) & Head-only (s) & Standalone estimate (s) \\ \midrule
+A & 1180673 & 250.82 & 1.720 & 252.54 \\
+B & 262401 & 250.82 & 0.951 & 251.77 \\
+C & 1180673 & 250.82 & 1.178 & 252.00 \\
+\bottomrule\end{tabular}}
+\par\smallskip\footnotesize Source: \path{../results/final_evaluation/model_comparison.csv}
+\end{table}}
+\newcommand{\SeparabilityTable}{%
+\begin{table}[htbp]\centering\small
+\caption{Validation separability in original feature spaces. Silhouette uses 1,000 images; other metrics use 4,000. Cross-dimensional distances are not causal quality measures.}\label{tab:separability}
+\resizebox{\linewidth}{!}{\begin{tabular}{llllll}
+\toprule
+Representation & Dimensions & Silhouette & Davies-Bouldin & Centroid distance & SB/SW \\ \midrule
+backbone & 2048 & 0.0128 & 10.0620 & 2.0558 & 0.0096 \\
+default\_hidden & 256 & 0.4802 & 0.7215 & 7.7351 & 1.3530 \\
+train\_500\_hidden & 256 & 0.3310 & 0.9829 & 14.4898 & 0.7018 \\
+train\_500\_loa\_hidden & 128 & 0.2520 & 1.3083 & 3.9452 & 0.4815 \\
+\bottomrule\end{tabular}}
+\par\smallskip\footnotesize Source: \path{../results/task3/pca/pca_metrics.csv}
+\end{table}}

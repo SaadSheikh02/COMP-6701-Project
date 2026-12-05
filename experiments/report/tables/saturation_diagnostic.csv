@@ -1,0 +1,4 @@
+model,saturated_probabilities,saturated_errors,saturated_error_contribution_to_legacy_mean_BCE
+A,1606,46,0.23
+B,26,0,0.0
+C,671,0,0.0

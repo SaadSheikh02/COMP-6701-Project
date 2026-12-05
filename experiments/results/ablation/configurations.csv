@@ -1,0 +1,7 @@
+configuration,hidden_widths,learning_rate,batch_size_per_class,betas,weight_decay,status
+baseline,"[512, 256]",0.0002,64,"[0.5, 0.999]",0.0,planned_not_measured
+learning_rate_only,"[512, 256]",6.558e-05,64,"[0.5, 0.999]",0.0,planned_not_measured
+batch_size_only,"[512, 256]",0.0002,32,"[0.5, 0.999]",0.0,planned_not_measured
+weight_decay_only,"[512, 256]",0.0002,64,"[0.5, 0.999]",1e-05,planned_not_measured
+architecture_only,[128],0.0002,64,"[0.5, 0.999]",0.0,planned_not_measured
+complete_LOA,[128],6.558e-05,32,"[0.5, 0.999]",1e-05,planned_not_measured

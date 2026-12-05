@@ -1,0 +1,16 @@
+{
+  "samples": 4000,
+  "balanced": true,
+  "models": 6,
+  "embeddings": 12,
+  "backbone_perplexity_seed_grid_complete": true,
+  "original_true_logits_and_signed_margins_recomputed": true,
+  "negative_and_low_confidence_fractions_recomputed": true,
+  "fidelity_agreement_and_probability_MAE_recomputed": true,
+  "actual_checkpoint_grid_probabilities_independently_replayed_on_CPU": true,
+  "inverse_two_component_equals_full_zero_omitted_inverse": true,
+  "samples_labels_paths_identical_across_analyses": true,
+  "all_saved_embeddings_finite": true,
+  "all_publication_PNGs_300dpi_with_PDF": true,
+  "no_training_or_test_access": true
+}

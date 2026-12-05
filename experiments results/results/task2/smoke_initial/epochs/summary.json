@@ -1,0 +1,51 @@
+{
+  "complete": true,
+  "completed_runs": 2,
+  "planned_runs": 2,
+  "aggregation": [
+    {
+      "size_per_class": 4,
+      "total_training_images": 8,
+      "seeds_completed": 1,
+      "seeds_planned": 1,
+      "accuracy_mean": 0.75,
+      "accuracy_std": null,
+      "balanced_accuracy_mean": 0.75,
+      "balanced_accuracy_std": null,
+      "bce_mean": 0.6824956530251582,
+      "bce_std": null,
+      "roc_auc_mean": 0.703125,
+      "roc_auc_std": null,
+      "pr_auc_mean": 0.7163919413919413,
+      "pr_auc_std": null,
+      "f1_mean": 0.75,
+      "f1_std": null,
+      "real_accuracy_mean": 0.75,
+      "real_accuracy_std": null,
+      "fake_accuracy_mean": 0.75,
+      "fake_accuracy_std": null
+    },
+    {
+      "size_per_class": 8,
+      "total_training_images": 16,
+      "seeds_completed": 1,
+      "seeds_planned": 1,
+      "accuracy_mean": 0.75,
+      "accuracy_std": null,
+      "balanced_accuracy_mean": 0.75,
+      "balanced_accuracy_std": null,
+      "bce_mean": 0.6816220230041996,
+      "bce_std": null,
+      "roc_auc_mean": 0.75,
+      "roc_auc_std": null,
+      "pr_auc_mean": 0.7369047619047618,
+      "pr_auc_std": null,
+      "f1_mean": 0.75,
+      "f1_std": null,
+      "real_accuracy_mean": 0.75,
+      "real_accuracy_std": null,
+      "fake_accuracy_mean": 0.75,
+      "fake_accuracy_std": null
+    }
+  ]
+}

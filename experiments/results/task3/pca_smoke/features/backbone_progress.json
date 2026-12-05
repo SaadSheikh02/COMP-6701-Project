@@ -1,0 +1,9 @@
+{
+  "identity": "ce23f6fce044ba0706bd947090eab794dc59d7668c0621375d4b8aba10b04224",
+  "completed_rows": 80,
+  "reused_rows": 40,
+  "new_rows": 40,
+  "complete": true,
+  "features_sha256": "9d0c9482fda98eac7bb691a9518ab382db376fb3325e5f3e8acbb7c34756d371",
+  "parity_max_abs_difference": 0.0
+}

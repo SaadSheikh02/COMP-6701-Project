@@ -1,0 +1,19 @@
+{
+  "measured_extraction": {
+    "images": 1200,
+    "seconds": 18.1139212079579,
+    "images_per_second": 66.24738985133764,
+    "scope": "Decode, preprocessing, backbone, device transfer, mmap writes/flush and progress commits; excludes setup/hash/verification",
+    "device": "mps",
+    "batch_size": 16
+  },
+  "measured_optimizer_seconds_per_step": 0.014537207349591578,
+  "measured_run_wall_seconds": 4.9162684180773795,
+  "full_image_count": 120000,
+  "full_optimizer_updates": 270000,
+  "projected_extraction_seconds": 1811.39212079579,
+  "projected_optimizer_seconds": 3925.045984389726,
+  "projected_partial_work_hours": 1.593455029218199,
+  "caveat": "Linear projections, not measured full/A100 times; omit full validation, checkpoint I/O, hashing, thermal throttling and final training-set scoring.",
+  "execution_decision": "Do not start full locally: no numeric long-run execution budget was supplied; recommend Colab GPU for the 27-run study."
+}

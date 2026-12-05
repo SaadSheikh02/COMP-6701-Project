@@ -1,0 +1,18 @@
+figure,source,description
+learning_accuracy,task2/quick/steps/completed_runs.csv,Quick-only measured points; no full-size extrapolation.
+learning_auc,task2/quick/steps/completed_runs.csv,Quick-only measured points; no full-size extrapolation.
+learning_f1,task2/quick/steps/completed_runs.csv,Quick-only measured points; no full-size extrapolation.
+learning_gap,task2/quick/steps/completed_runs.csv,Quick-only measured points; no full-size extrapolation.
+learning_time,task2/quick/steps/completed_runs.csv,Quick-only measured points; no full-size extrapolation.
+learning_losses,task2/quick/steps/completed_runs.csv,Same validation-selected checkpoint for train and validation.
+learning_marginal,task2/quick/steps/marginal_improvements.csv,Paired adjacent quick-size changes; not proof of a saturation law.
+final_accuracy,final_evaluation/model_comparison.csv,"Historical comparisons; image-level uncertainty, not controlled causal effects."
+pca_classifier_slice,task3/decision_boundary/decision_grid.npz;task3/decision_boundary/reconstruction_predictions.csv,Same PCA/grid/scale; x marks original high-dimensional errors.
+pca_backbone,task3/pca/pca_coordinates.csv;task3/pca/pca_explained_variance.csv,No model-specific movement of fixed backbone coordinates.
+pca_variance,task3/pca/pca_explained_variance.csv,Complete fitted spectrum; no validation-fitted projection.
+tsne_sensitivity,task3/tsne/embeddings/backbone_perp*_seed*.npz,Independent settings are not coordinate-aligned; each setting is shared across model comparisons.
+margin_confidence,task3/margin_analysis/sample_margins.csv,"Validation-only actual logits, not inverse-sigmoid of saturated scores."
+hidden_pca,task3/pca/figures/hidden_representations,Exact copy of verified publication artifact; underlying CSV/NPZ retained in source experiment.
+final_confusions,final_evaluation/confusion_matrices,Exact copy of verified publication artifact; underlying CSV/NPZ retained in source experiment.
+final_roc,final_evaluation/roc_curves,Exact copy of verified publication artifact; underlying CSV/NPZ retained in source experiment.
+final_pr,final_evaluation/pr_curves,Exact copy of verified publication artifact; underlying CSV/NPZ retained in source experiment.

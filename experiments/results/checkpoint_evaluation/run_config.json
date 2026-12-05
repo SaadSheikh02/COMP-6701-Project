@@ -1,0 +1,139 @@
+{
+  "timestamp_utc": "2026-11-28T17:26:49.665474+00:00",
+  "command": [
+    "COMP-6701-Project-main/experiments/evaluate_checkpoints.py",
+    "--per-class",
+    "2000",
+    "--output",
+    "COMP-6701-Project-main/experiments/results/checkpoint_evaluation"
+  ],
+  "python": "3.11.9",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "torch": "2.6.0",
+  "torchvision": "0.21.0",
+  "sklearn": "1.7.2",
+  "numpy": "2.2.6",
+  "device": "mps",
+  "deterministic_algorithms": true,
+  "cublas_workspace_config": ":4096:8",
+  "weights": "ResNet50_Weights.IMAGENET1K_V2",
+  "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[232]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)",
+  "positive_class": "real",
+  "class_to_idx": {
+    "fake": 0,
+    "real": 1
+  },
+  "seed": 42,
+  "split": "valid",
+  "per_class": 2000,
+  "batch_size": 16,
+  "workers": 0,
+  "architectures": {
+    "default": {
+      "format": "raw_head_state_dict",
+      "hidden_widths": [
+        512,
+        256
+      ],
+      "input_dim": 2048,
+      "output_dim": 1,
+      "activation": "LeakyReLU(0.2), Sigmoid",
+      "sha256": "0b18bcf7ee86d97cceb29f0eb44a9f669d9b8d5cff7879550c147518b2463368",
+      "parameter_shapes": {
+        "model.0.weight": [
+          512,
+          2048
+        ],
+        "model.0.bias": [
+          512
+        ],
+        "model.2.weight": [
+          256,
+          512
+        ],
+        "model.2.bias": [
+          256
+        ],
+        "model.4.weight": [
+          1,
+          256
+        ],
+        "model.4.bias": [
+          1
+        ]
+      }
+    },
+    "train_500": {
+      "format": "raw_head_state_dict",
+      "hidden_widths": [
+        512,
+        256
+      ],
+      "input_dim": 2048,
+      "output_dim": 1,
+      "activation": "LeakyReLU(0.2), Sigmoid",
+      "sha256": "11edb34ce0893250ea081a03d1ce1383ecf8e2ca605b4a9c1a0c58fcb6e4f29c",
+      "parameter_shapes": {
+        "model.0.weight": [
+          512,
+          2048
+        ],
+        "model.0.bias": [
+          512
+        ],
+        "model.2.weight": [
+          256,
+          512
+        ],
+        "model.2.bias": [
+          256
+        ],
+        "model.4.weight": [
+          1,
+          256
+        ],
+        "model.4.bias": [
+          1
+        ]
+      }
+    },
+    "train_500_loa": {
+      "format": "raw_head_state_dict",
+      "hidden_widths": [
+        128
+      ],
+      "input_dim": 2048,
+      "output_dim": 1,
+      "activation": "LeakyReLU(0.2), Sigmoid",
+      "sha256": "03be4744d0a6d7f615747e9a4eefaf632f580c37417bf054aed62cb7aa36b857",
+      "parameter_shapes": {
+        "model.0.weight": [
+          128,
+          2048
+        ],
+        "model.0.bias": [
+          128
+        ],
+        "model.2.weight": [
+          1,
+          128
+        ],
+        "model.2.bias": [
+          1
+        ]
+      }
+    }
+  },
+  "source_hashes": {
+    "supervised.py": "92cc0a93c602284ce2e1a9b7779cfb9f78c430a3a66851d25e83ce3e46030a5c",
+    "search_supervised.py": "4a7fa1aecb212b44a585d3b79574eda669837b47b77ad9f220cba64bdaa91db0",
+    "experiment_resullts.txt": "196346ec7e19896d6129dd16b382606798bdacdee2b3a332fe35ececfc9ebc84",
+    "evaluate_checkpoints.py": "9517312820c2677ec54c933d4c0241befb94389919fe16e5728dde115982ab99",
+    "common.py": "1e1a68edad496328c8ed0b7b03c67c9f6d976add182da42dc31330793bb66915"
+  },
+  "manifest_sha256": "4bf8f255bcd5ba02853b3774ad8bb604c9858af75f9749da2d7848a7dc941fc8",
+  "backbone_state_sha256": "65906fd3c7011d237a836c08cfea89f2ddc374a85f357dfe4b1a9cd611db3751",
+  "shared_pipeline_wall_seconds": 59.06070324999746,
+  "selection_criterion": "minimum validation BCE; tie: model name",
+  "selected_model": "default"
+}

@@ -1,0 +1,4 @@
+Model,Agreement (%),Probability MAE,Original acc (%),2D slice acc (%)
+A,53.100,0.4538,81.925,54.325
+B,53.125,0.4037,82.300,54.375
+C,49.600,0.4760,93.225,51.225

@@ -1,0 +1,42 @@
+{
+  "pca_root": "/Users/avneep/Concordia/Fall 2026/COMP6701/project/COMP-6701-Project-main/experiments/results/task3/pca",
+  "per_class": 30,
+  "perplexities": [
+    30.0
+  ],
+  "seeds": [
+    42
+  ],
+  "max_iter": 300,
+  "pca_components": 50,
+  "hidden_sweep": false,
+  "model_hashes": {
+    "default": "0b18bcf7ee86d97cceb29f0eb44a9f669d9b8d5cff7879550c147518b2463368",
+    "train_500": "11edb34ce0893250ea081a03d1ce1383ecf8e2ca605b4a9c1a0c58fcb6e4f29c",
+    "train_500_loa": "03be4744d0a6d7f615747e9a4eefaf632f580c37417bf054aed62cb7aa36b857",
+    "task2_quick_size_000050_seed_42": "e774bcf70d932a558424104750e21e05d0fa376e34b55cbf17bc531ff5525796",
+    "task2_quick_size_000100_seed_42": "c6da43534c79addc641f6ec16f5e28932c89b243d166bb4a85119fb2b8dd1c23",
+    "task2_quick_size_000500_seed_42": "af15ef07f68846860ab1cad77b2cd0bcfd3bb61dca96af0cba9df66a5ad61800"
+  },
+  "input_artifact_hashes": {
+    "sample_manifest.csv": "90dc87c1ae3cca879ff4549c236ceec5c989c6a069164b37ff8913b056d6b3db",
+    "predictions.csv": "b2dd5c68ee43d2441a7d17720817b358eaf39699710ab3aabe3548be135ea0a2",
+    "features/backbone_pca.joblib": "99e35504354d6d53e30d6c9cf5ad40c730e356cdcff5b2ef7319751109cdec71",
+    "features/backbone_pca_valid.npy": "5630323992c6a639289f3e3d7857c663cf4045e0e9dd17658ef3a44c46730ab5",
+    "features/default_hidden_pca_valid.npy": "c4d66be5767050ef3c50ad5df032d3d555a076cd8e2f8b9f2653241d2ecc3d98",
+    "features/train_500_hidden_pca_valid.npy": "ba8db4e9e258c87b56277546a115dde2756222ff5651be04bb43f84d58ea8aad",
+    "features/train_500_loa_hidden_pca_valid.npy": "18554b4a0f64bd0afb74733e0335c787287c137137375ae26617eac3b394ed23",
+    "features/task2_quick_size_000050_seed_42_hidden_pca_valid.npy": "905966909a7aeda0dbc144f9c5122c278bfad440c0fc705a3b608236639ec4ae",
+    "features/task2_quick_size_000100_seed_42_hidden_pca_valid.npy": "e205cb50b4ccdf36756f5be789fcbb401fb15c859c22e81a3d025ac846cb0f0e",
+    "features/task2_quick_size_000500_seed_42_hidden_pca_valid.npy": "9d3feb3068e836e7b666e463220513b31c904111ac358ad2e431346307935d04",
+    "features/default_hidden_pca.joblib": "e17e6fce5e5aa4491f70e2ea13595187cd05660129f072a9eaaa7b0e8fac3e58",
+    "features/train_500_hidden_pca.joblib": "b9f813343ab1ebef93a0eae729445a1f1b01995b2756ee59e7a400303e628d32",
+    "features/train_500_loa_hidden_pca.joblib": "792408e7fded4edf1950dac4440161a991014005b1dfb5578cddc358953f01a1",
+    "features/task2_quick_size_000050_seed_42_hidden_pca.joblib": "731e6c03b9873620402e54b8c57c82135c1c0da0933037b10308207aa9f816b1",
+    "features/task2_quick_size_000100_seed_42_hidden_pca.joblib": "37db623143a33c14a888aa9a41fb36a1fa9423919703a726118d88bb2ee978cb",
+    "features/task2_quick_size_000500_seed_42_hidden_pca.joblib": "6e9b551872aaebefe1ced5458954d24c1b9ee1671fac93fab461a4f1fe350e9d"
+  },
+  "feature_sha256": "35fd70b662a2c8597ae4c6dbc262f3e7479b93db01acab62a76530183dc33395",
+  "source_sha256": "39a71e85d5685ca30f0cd439be1dd9e19afc51cf86a779e773f9081058385463",
+  "helper_sha256": "53db8567bc646cd2c06f5b4c802c8c2aebb5beec7b9558d32c13f825ff1ba79c"
+}

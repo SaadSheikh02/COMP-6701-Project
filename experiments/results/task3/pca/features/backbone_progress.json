@@ -1,0 +1,9 @@
+{
+  "identity": "f06d73e23b90fdfe2ecaefcaa38990e916a0051ba36779d6c97387f4097f0bec",
+  "completed_rows": 8000,
+  "reused_rows": 1036,
+  "new_rows": 6964,
+  "complete": true,
+  "features_sha256": "35fd70b662a2c8597ae4c6dbc262f3e7479b93db01acab62a76530183dc33395",
+  "parity_max_abs_difference": 0.0
+}

@@ -1,0 +1,21 @@
+{
+  "cache_key": "1db78b0ca5671010472e4aefa0d92766614e34215fc77f0f5ad6eb6605cf28a5",
+  "cache_checksum_valid": true,
+  "cache_rows": 1200,
+  "class_mapping": {
+    "fake": 0,
+    "real": 1
+  },
+  "balanced_nested_subsets": true,
+  "train_valid_path_overlap": 0,
+  "train_valid_byte_hash_overlap": 0,
+  "identity_or_perceptual_overlap": "Not assessed",
+  "fresh_seeded_initialization_verified": true,
+  "LOA_configuration_and_Adam_state_verified": true,
+  "original_LOA_log_available": true,
+  "selected_checkpoint_criterion_verified": true,
+  "saved_metrics_recomputed": true,
+  "strict_head_load_and_CPU_prediction_replay": true,
+  "completed_runs_verified": 3,
+  "test_access": false
+}

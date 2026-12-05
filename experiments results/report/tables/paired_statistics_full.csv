@@ -1,0 +1,28 @@
+reference,new,scope,metric,difference_new_minus_reference,paired_ci95_low,paired_ci95_high,bootstrap_replicates,accuracy_improvement_percentage_points,accuracy_improvement_ci95_low_pp,accuracy_improvement_ci95_high_pp,relative_error_reduction_percent,relative_error_reduction_ci95_low,relative_error_reduction_ci95_high,reference_wrong_new_correct,reference_correct_new_wrong,discordant_pairs,mcnemar_exact_two_sided_p,mcnemar_holm_p
+A,B,primary historical LOA vs default at nominal500/class,accuracy,0.0015000000000000568,-0.0008000000000000229,0.0036512500000000325,2000,0.15000000000000568,-0.08000000000000229,0.36512500000000325,0.7849293563579574,-0.41581664954909103,1.913535891755507,273.0,243.0,516.0,0.20167875162672108,0.20167875162672108
+A,B,primary historical LOA vs default at nominal500/class,balanced_accuracy,0.0015000000000000568,-0.0008000000000000229,0.003651250000000035,2000,,,,,,,,,,,
+A,B,primary historical LOA vs default at nominal500/class,precision,0.0017549284277637023,-0.00105431166528564,0.00447983502099224,2000,,,,,,,,,,,
+A,B,primary historical LOA vs default at nominal500/class,recall,0.0011999999999999789,-0.0019025000000000125,0.0044000000000000705,2000,,,,,,,,,,,
+A,B,primary historical LOA vs default at nominal500/class,specificity,0.0018000000000000238,-0.0013999999999999568,0.0049025000000000015,2000,,,,,,,,,,,
+A,B,primary historical LOA vs default at nominal500/class,f1,0.0014679186593111737,-0.0008998842739847329,0.003741873028498921,2000,,,,,,,,,,,
+A,B,primary historical LOA vs default at nominal500/class,roc_auc,0.0009247299999999292,0.00022337512500006373,0.00161844262500003,2000,,,,,,,,,,,
+A,B,primary historical LOA vs default at nominal500/class,pr_auc,0.0014894847741071526,0.000347858251760208,0.00255126998750976,2000,,,,,,,,,,,
+A,B,primary historical LOA vs default at nominal500/class,bce,-0.7119142657198811,-0.7765168731337024,-0.6491333243801529,2000,,,,,,,,,,,
+A,C,historical nominal size comparison; unmatched budgets/seeds,accuracy,0.12845000000000006,0.12279875000000001,0.13415,2000,12.845000000000006,12.279875,13.415,67.21611721611723,65.4931471276638,69.02478235629603,3084.0,515.0,3599.0,0.0,0.0
+A,C,historical nominal size comparison; unmatched budgets/seeds,balanced_accuracy,0.12844999999999995,0.12279875000000001,0.13415,2000,,,,,,,,,,,
+A,C,historical nominal size comparison; unmatched budgets/seeds,precision,0.13403086817789067,0.12725742859852698,0.14102990896479362,2000,,,,,,,,,,,
+A,C,historical nominal size comparison; unmatched budgets/seeds,recall,0.12749999999999995,0.11930000000000007,0.1359025,2000,,,,,,,,,,,
+A,C,historical nominal size comparison; unmatched budgets/seeds,specificity,0.12939999999999996,0.12190000000000001,0.1372,2000,,,,,,,,,,,
+A,C,historical nominal size comparison; unmatched budgets/seeds,f1,0.13068949265387597,0.12486353310642541,0.13647554684542862,2000,,,,,,,,,,,
+A,C,historical nominal size comparison; unmatched budgets/seeds,roc_auc,0.09665899499999997,0.09261305587499992,0.10095238100000004,2000,,,,,,,,,,,
+A,C,historical nominal size comparison; unmatched budgets/seeds,pr_auc,0.09855452003746024,0.09386685842216884,0.10352836158344757,2000,,,,,,,,,,,
+A,C,historical nominal size comparison; unmatched budgets/seeds,bce,-1.083155888292982,-1.1580968435185768,-1.0101715930439248,2000,,,,,,,,,,,
+B,C,exploratory historical comparison; size/architecture/budget confounded,accuracy,0.12695,0.12149874999999995,0.13265000000000005,2000,12.695,12.149874999999994,13.265000000000004,66.95675105485232,65.26328078556183,68.74011398817902,3063.0,524.0,3587.0,0.0,0.0
+B,C,exploratory historical comparison; size/architecture/budget confounded,balanced_accuracy,0.1269499999999999,0.12149874999999995,0.13264999999999993,2000,,,,,,,,,,,
+B,C,exploratory historical comparison; size/architecture/budget confounded,precision,0.13227593975012697,0.12554782093979838,0.13932506351674553,2000,,,,,,,,,,,
+B,C,exploratory historical comparison; size/architecture/budget confounded,recall,0.12629999999999997,0.11820000000000008,0.13480000000000003,2000,,,,,,,,,,,
+B,C,exploratory historical comparison; size/architecture/budget confounded,specificity,0.12759999999999994,0.1199,0.13560000000000005,2000,,,,,,,,,,,
+B,C,exploratory historical comparison; size/architecture/budget confounded,f1,0.1292215739945648,0.12356722213019418,0.13501428320633355,2000,,,,,,,,,,,
+B,C,exploratory historical comparison; size/architecture/budget confounded,roc_auc,0.09573426500000004,0.091597275375,0.09986884462499991,2000,,,,,,,,,,,
+B,C,exploratory historical comparison; size/architecture/budget confounded,pr_auc,0.09706503526335308,0.0924185052598773,0.10206503795718212,2000,,,,,,,,,,,
+B,C,exploratory historical comparison; size/architecture/budget confounded,bce,-0.37124162257310067,-0.38860263972802817,-0.35457987802747154,2000,,,,,,,,,,,
