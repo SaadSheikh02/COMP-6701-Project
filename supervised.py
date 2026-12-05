@@ -20,6 +20,7 @@ parser.add_argument("--b2", type=float, default=0.999, help="Adam second moment 
 parser.add_argument("--n_cpu", type=int, default=8, help="retained for compatibility with Model 4")
 parser.add_argument("--sample_interval", type=int, default=200, help="batches between discriminator checkpoints")
 parser.add_argument("--validate", metavar="MODEL_PATH", help="evaluate a saved discriminator and exit")
+parser.add_argument("--eval_split", choices=("valid", "test"), default="valid", help="dataset split to evaluate")
 
 parser.add_argument("--disc_layers", type=int, default=None)
 parser.add_argument("--disc_widths", type=int, nargs="+", default=[512, 256])
@@ -31,7 +32,7 @@ parser.add_argument(
     "--train_per_class", type=int, default=None,
     help="training images per class (default: use the full training split)",
 )
-parser.add_argument("--valid_per_class", type=int, default=10_000, help="validation images per class")
+parser.add_argument("--valid_per_class", type=int, default=10_000, help="evaluation images per class")
 
 opt = parser.parse_args()
 
@@ -110,7 +111,7 @@ if opt.validate:
     )
     discriminator.eval()
 
-    valid_dir = os.path.join(os.path.dirname(train_dir), "valid")
+    valid_dir = os.path.join(os.path.dirname(train_dir), opt.eval_split)
     valid_folder = datasets.ImageFolder(valid_dir, transform=weights.transforms())
     real_indices, fake_indices = select_class_indices(valid_folder, opt.valid_per_class)
     valid_subset = torch.utils.data.Subset(valid_folder, real_indices + fake_indices)
@@ -119,8 +120,9 @@ if opt.validate:
 
     correct_real = correct_fake = total_real = total_fake = 0
     total_batches = len(valid_loader)
+    split_label = "Validation" if opt.eval_split == "valid" else "Test"
     print(
-        f"Validating {len(valid_subset):,} images in {total_batches:,} batches...",
+        f"Evaluating {opt.eval_split}: {len(valid_subset):,} images in {total_batches:,} batches...",
         flush=True,
     )
 
@@ -142,7 +144,7 @@ if opt.validate:
 
             if batch_idx == 1 or batch_idx % 10 == 0 or batch_idx == total_batches:
                 print(
-                    f"\rValidation: {batch_idx:,}/{total_batches:,} batches "
+                    f"\r{split_label}: {batch_idx:,}/{total_batches:,} batches "
                     f"({batch_idx / total_batches:.1%})",
                     end="\n" if batch_idx == total_batches else "",
                     flush=True,
@@ -155,7 +157,7 @@ if opt.validate:
     scores = torch.tensor(auc_scores, dtype=torch.float64)
     labels = torch.tensor(auc_labels, dtype=torch.float64)
     validation_bce = nn.functional.binary_cross_entropy(scores, labels).item()
-    print(f"Validation BCE: {validation_bce:.10f}")
+    print(f"{split_label} BCE: {validation_bce:.10f}")
     raise SystemExit(0)
 
 os.makedirs(opt.checkpoint_dir, exist_ok=True)
