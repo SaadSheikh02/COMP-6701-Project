@@ -1,0 +1,12 @@
+checkpoint: checkpoints_baseline_train_per_class_500/discriminator_final.pt
+widths: [128]
+mode: saliency (grad_x_input, Gaussian sigma 4.0 px) on raw pixels
+images: 100 real + 100 fake (validation split, seed 42)
+
+Accuracy on this sample: real 50.00% | fake 80.00% | overall 65.00%
+
+Occlusion test (mask top 20% pixels with mean colour):
+  no occlusion         : accuracy 65.00% | mean P(true class) 0.6405
+  mask saliency region : accuracy 0.00% | mean P(true class) 0.0000
+  mask random region   : accuracy 57.50% | mean P(true class) 0.5981
+  -> if saliency masking hurts much more than random masking, the highlighted regions really matter.

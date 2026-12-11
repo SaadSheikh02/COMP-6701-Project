@@ -13,6 +13,21 @@ Examples (run from the project root, inside the conda env):
   python gradcam.py --checkpoint checkpoints_model5_train_per_class_500/discriminator_1400.pt \
                     --widths 512 256 --n_per_class 100 --out_dir gradcam_before_loa
 
+  # Raw-pixel baseline (baseline.py, no ResNet): detected automatically from the checkpoint,
+  # hidden widths are read from the checkpoint, so --widths is not needed.
+  python gradcam.py --checkpoint checkpoints_baseline_train_per_class_500/discriminator_final.pt \
+                    --n_per_class 100 --out_dir gradcam_baseline
+
+Saliency mode (raw-pixel baseline):
+  Grad-CAM needs a conv layer, which the baseline does not have, so the heatmaps are
+  pixel-level gradient saliency of the pre-sigmoid logit w.r.t. the input image instead.
+    --saliency_method grad_x_input (default): s = sum_c (dlogit/dx * x)
+        evidence for REAL = relu(s), evidence for FAKE = relu(-s)
+    --saliency_method abs_grad: sum_c |dlogit/dx|  (sign-free, same map in both columns)
+  Maps are Gaussian-smoothed (--saliency_sigma, pixels, 0 = off) and min-max normalised
+  per image, then used exactly like the Grad-CAM maps (figures + occlusion test).
+  top_features.png is only produced in Grad-CAM mode (there are no ResNet features).
+
 Outputs (in --out_dir):
   examples.png     per-image heatmaps (real-evidence and fake-evidence)
   avg_cam.png      average heatmap over all real images / all fake images
@@ -50,6 +65,13 @@ parser.add_argument("--data_dir", default=None,
 parser.add_argument("--out_dir", default="gradcam_out")
 parser.add_argument("--seed", type=int, default=42)
 parser.add_argument("--device", default=None, help="cpu / cuda (default: cuda if available else cpu)")
+parser.add_argument("--mode", choices=("auto", "gradcam", "saliency"), default="auto",
+                    help="auto: saliency if the checkpoint takes raw pixels (3*224*224 inputs, baseline.py), "
+                         "otherwise Grad-CAM")
+parser.add_argument("--saliency_method", choices=("grad_x_input", "abs_grad"), default="grad_x_input",
+                    help="saliency mode only, see the docstring")
+parser.add_argument("--saliency_sigma", type=float, default=4.0,
+                    help="saliency mode only: Gaussian smoothing sigma in pixels (0 = no smoothing)")
 opt = parser.parse_args()
 
 os.makedirs(opt.out_dir, exist_ok=True)
@@ -63,10 +85,31 @@ preprocess = weights.transforms()
 MEAN = torch.tensor(preprocess.mean).view(1, 3, 1, 1)
 STD = torch.tensor(preprocess.std).view(1, 3, 1, 1)
 
-resnet = resnet50(weights=weights)
-resnet.fc = nn.Identity()
-resnet.requires_grad_(False)          # frozen, exactly as in supervised.py
-resnet.to(device).eval()
+RAW_DIM = 3 * 224 * 224              # baseline.py feeds the flattened preprocessed image
+state = torch.load(opt.checkpoint, map_location=device, weights_only=True)
+in_dim = state["model.0.weight"].shape[1]
+if opt.mode == "auto":
+    opt.mode = "saliency" if in_dim == RAW_DIM else "gradcam"
+SALIENCY = opt.mode == "saliency"
+if SALIENCY:
+    if in_dim != RAW_DIM:
+        parser.error(f"--mode saliency needs a raw-pixel checkpoint ({RAW_DIM} inputs), got {in_dim}")
+    # read the hidden widths from the checkpoint: every Linear except the last one
+    lin = sorted((int(k.split(".")[1]), v.shape[0]) for k, v in state.items()
+                 if k.startswith("model.") and k.endswith(".weight"))
+    opt.widths = [w for _, w in lin[:-1]]
+
+resnet = None
+if not SALIENCY:
+    resnet = resnet50(weights=weights)
+    resnet.fc = nn.Identity()
+    resnet.requires_grad_(False)          # frozen, exactly as in supervised.py
+    resnet.to(device).eval()
+
+
+def featurize(x):
+    """Input of the discriminator: ResNet50 features (Grad-CAM mode) or flattened pixels (baseline)."""
+    return x.flatten(1) if SALIENCY else resnet(x)
 
 
 class Discriminator(nn.Module):
@@ -84,10 +127,10 @@ class Discriminator(nn.Module):
         return self.model(features)
 
 
-disc = Discriminator(opt.widths).to(device)
-disc.load_state_dict(torch.load(opt.checkpoint, map_location=device, weights_only=True))
+disc = Discriminator(opt.widths, feature_dim=RAW_DIM if SALIENCY else 2048).to(device)
+disc.load_state_dict(state)
 disc.eval()
-print(f"Loaded {opt.checkpoint}  (widths={opt.widths}, device={device})")
+print(f"Loaded {opt.checkpoint}  (mode={opt.mode}, widths={opt.widths}, device={device})")
 
 # ----------------------------------------------------------------------------- data
 if opt.data_dir is None:
@@ -142,14 +185,48 @@ def compute_cams(x):
     return cams[0], cams[1], torch.sigmoid(logit).detach().cpu(),contrib
 
 
+def gaussian_blur(maps, sigma):
+    """maps: (B,1,H,W) -> separable Gaussian blur with reflect padding."""
+    if sigma <= 0:
+        return maps
+    r = int(3 * sigma + 0.5)
+    k = torch.exp(-0.5 * (torch.arange(-r, r + 1, dtype=maps.dtype, device=maps.device) / sigma) ** 2)
+    k = k / k.sum()
+    maps = F.conv2d(F.pad(maps, (r, r, 0, 0), mode="reflect"), k.view(1, 1, 1, -1))
+    return F.conv2d(F.pad(maps, (0, 0, r, r), mode="reflect"), k.view(1, 1, -1, 1))
+
+
+def compute_saliency(x):
+    """
+    Raw-pixel baseline: gradient saliency of the pre-sigmoid logit w.r.t. the input pixels.
+    Same return format as compute_cams; contrib is None (there are no ResNet features).
+    """
+    x = x.to(device).clone().requires_grad_(True)
+    logit = disc.model[:-1](x.flatten(1)).squeeze(1)    # drop the final Sigmoid
+    (grad,) = torch.autograd.grad(logit.sum(), [x])     # samples are independent in eval mode
+    if opt.saliency_method == "grad_x_input":
+        s = (grad * x).sum(dim=1, keepdim=True)          # (B,1,H,W), signed
+        maps = [F.relu(s), F.relu(-s)]                   # +logit -> "real", -logit -> "fake"
+    else:
+        a = grad.abs().sum(dim=1, keepdim=True)
+        maps = [a, a]
+    cams = []
+    for cam in maps:
+        cam = gaussian_blur(cam.detach(), opt.saliency_sigma)[:, 0]
+        mn = cam.amin(dim=(1, 2), keepdim=True)
+        mx = cam.amax(dim=(1, 2), keepdim=True)
+        cams.append(((cam - mn) / (mx - mn + 1e-8)).cpu())
+    return cams[0], cams[1], torch.sigmoid(logit).detach().cpu(), None
+
+
 @torch.no_grad()
 def predict_p_real(x):
-    return disc(resnet(x.to(device))).squeeze(1).cpu()
+    return disc(featurize(x.to(device))).squeeze(1).cpu()
 
 
 X, IS_REAL, CAM_REAL, CAM_FAKE, P_REAL, CONTRIB = [], [], [], [], [], []
 for imgs, labels in loader:
-    cr, cf, p, contrib = compute_cams(imgs)
+    cr, cf, p, contrib = (compute_saliency if SALIENCY else compute_cams)(imgs)
     X.append(imgs)
     IS_REAL.append(labels == REAL_IDX)
     CAM_REAL.append(cr)
@@ -161,7 +238,8 @@ IS_REAL = torch.cat(IS_REAL)
 CAM_REAL = torch.cat(CAM_REAL)
 CAM_FAKE = torch.cat(CAM_FAKE)
 P_REAL = torch.cat(P_REAL)
-CONTRIB = torch.cat(CONTRIB)
+CONTRIB = None if SALIENCY else torch.cat(CONTRIB)
+MAP_NAME = "saliency" if SALIENCY else "Grad-CAM"
 
 pred_real = P_REAL >= 0.5
 acc_real = (pred_real & IS_REAL).sum().item() / IS_REAL.sum().item()
@@ -227,26 +305,27 @@ def top_feat(contrib, k=10, sign=+1.0):
     sem = c[:, idx].std(0) / (len(c) ** 0.5)  
     return idx.tolist(), top.values.numpy(), sem.numpy()
 
-case = [
-    ("Real images – evidence for REAL", CONTRIB[IS_REAL],  +1, "#2a78d6"),
-    ("Real images – evidence for FAKE", CONTRIB[IS_REAL],  -1, "#eb6834"),
-    ("Fake images – evidence for REAL", CONTRIB[~IS_REAL], +1, "#2a78d6"),
-    ("Fake images – evidence for FAKE", CONTRIB[~IS_REAL], -1, "#eb6834"),
-]
-fig, axes = plt.subplots(2, 2, figsize=(11, 9))
-for ax, (title, c, sign, color) in zip(axes.ravel(), case):
-    idx, vals, sem = top_feat(c, k=10, sign=sign)
-    ypos = np.arange(len(idx))
-    ax.barh(ypos, vals, xerr=sem, color=color, capsize=3)
-    ax.set_yticks(ypos)
-    ax.set_yticklabels([f"#{i}" for i in idx])
-    ax.invert_yaxis()
-    ax.set_xlabel("Mean contribution to logit")
-    ax.set_ylabel("Feature index")
-    ax.set_title(title)
-plt.tight_layout()
-plt.savefig(os.path.join(opt.out_dir, "top_features.png"), dpi=150)
-plt.close(fig)
+if not SALIENCY:   # top_features.png: ResNet feature channels only exist in Grad-CAM mode
+    case = [
+        ("Real images – evidence for REAL", CONTRIB[IS_REAL],  +1, "#2a78d6"),
+        ("Real images – evidence for FAKE", CONTRIB[IS_REAL],  -1, "#eb6834"),
+        ("Fake images – evidence for REAL", CONTRIB[~IS_REAL], +1, "#2a78d6"),
+        ("Fake images – evidence for FAKE", CONTRIB[~IS_REAL], -1, "#eb6834"),
+    ]
+    fig, axes = plt.subplots(2, 2, figsize=(11, 9))
+    for ax, (title, c, sign, color) in zip(axes.ravel(), case):
+        idx, vals, sem = top_feat(c, k=10, sign=sign)
+        ypos = np.arange(len(idx))
+        ax.barh(ypos, vals, xerr=sem, color=color, capsize=3)
+        ax.set_yticks(ypos)
+        ax.set_yticklabels([f"#{i}" for i in idx])
+        ax.invert_yaxis()
+        ax.set_xlabel("Mean contribution to logit")
+        ax.set_ylabel("Feature index")
+        ax.set_title(title)
+    plt.tight_layout()
+    plt.savefig(os.path.join(opt.out_dir, "top_features.png"), dpi=150)
+    plt.close(fig)
 
 
 # ----------------------------------------------------------------------------- occlusion test
@@ -294,17 +373,19 @@ rand_acc, rand_ptrue = summarise(p_rand)
 lines = [
     f"checkpoint: {opt.checkpoint}",
     f"widths: {opt.widths}",
+] + ([f"mode: saliency ({opt.saliency_method}, Gaussian sigma {opt.saliency_sigma} px) on raw pixels"]
+      if SALIENCY else []) + [
     f"images: {opt.n_per_class} real + {opt.n_per_class} fake (validation split, seed {opt.seed})",
     "",
     f"Accuracy on this sample: real {acc_real:.2%} | fake {acc_fake:.2%} | overall {acc_all:.2%}",
     "",
     f"Occlusion test (mask top {opt.occlusion_frac:.0%} pixels with mean colour):",
     f"  no occlusion         : accuracy {base_acc:.2%} | mean P(true class) {base_ptrue:.4f}",
-    f"  mask Grad-CAM region : accuracy {cam_acc:.2%} | mean P(true class) {cam_ptrue:.4f}",
+    f"  mask {MAP_NAME} region : accuracy {cam_acc:.2%} | mean P(true class) {cam_ptrue:.4f}",
     f"  mask random region   : accuracy {rand_acc:.2%} | mean P(true class) {rand_ptrue:.4f}",
-    "  -> if Grad-CAM masking hurts much more than random masking, the highlighted regions really matter.",
+    f"  -> if {MAP_NAME} masking hurts much more than random masking, the highlighted regions really matter.",
 ]
-for title, c, sign, _ in case:
+for title, c, sign, _ in ([] if SALIENCY else case):
     idx, vals, sem = top_feat(c, k=10, sign=sign)
     lines.append(f"{title}: " + ", ".join(f"#{i}({v:.4f})" for i, v in zip(idx, vals)))
 with open(os.path.join(opt.out_dir, "results.txt"), "w") as f:
