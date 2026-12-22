@@ -1,0 +1,10 @@
+{
+  "cpu": "Apple M1",
+  "memory_bytes": 8589934592,
+  "architecture": "arm64",
+  "device": "mps",
+  "torch": "2.6.0",
+  "torchvision": "0.21.0",
+  "cuda_available": false,
+  "mps_available": true
+}

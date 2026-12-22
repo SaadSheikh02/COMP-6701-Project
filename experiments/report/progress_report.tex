@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,hyperref,array}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\setlength{\emergencystretch}{3em}
+\input{latex_tables.tex}
+\title{COMP 6701: Supervised Real versus AI-Generated Face Classification\\\large Research progress and verified results}
+\author{Project team\\\small Author names and contribution attribution to be confirmed by the team}
+\date{Fall 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We adapt a GAN-oriented baseline into professor-approved supervised discriminator-only
+classification using frozen ResNet50 features and a trainable MLP. The completed study
+contains a bounded single-seed learning curve, training-only PCA and nonlinear
+visualizations, actual-head PCA restrictions and logit margins, and a frozen historical
+test evaluation. Model C achieved 93.735\% test accuracy. The nominal 500-per-class
+LOA versus default accuracy difference was +0.150 percentage points with paired
+95\% interval [-0.080,+0.365] and adjusted McNemar p=0.201679. Historical
+confounding prevents causal attribution. Full learning-curve replications, controlled
+ablations and full-data LOA remain unexecuted. No exact adversarial reproduction,
+novel optimizer or cross-dataset performance superiority is claimed.
+\end{abstract}
+\tableofcontents
+\section{Problem and objectives}
+The task predicts dataset-labelled real/fake faces, not identity, protected attributes
+or arbitrary fraud risk. Research questions concern training size under fixed budgets,
+what frozen versus learned representations show, fidelity of low-dimensional decision
+views, and validation-frozen held-out performance. Engineering objectives include
+strict checkpoint compatibility, reproducible IDs/seeds, bounded memory and honest
+completion/provenance accounting.
+
+\section{Baseline paper versus the supervised adaptation}
+The supplied paper\cite{paper} describes standardization, ResNet50 features and a GAN
+with alternating generator/discriminator training and Lyrebird configuration. It uses
+Kaggle/Runway data not established as our benchmark. Its conceptual game is
+\begin{equation}
+\min_G\max_D\;\mathbb E_{x\sim p_r}\log D(x)+\mathbb E_{z}\log(1-D(G(z))).
+\end{equation}
+Our professor-approved method removes generator optimization and uses existing fake
+images as supervised negatives. It therefore does not reproduce the adversarial game,
+generator behaviour or paper percentages. Numerical paper performance is not directly
+ranked against our results. Ambiguous/inconsistent paper objective signs are documented
+in the audit; standard supervised BCE is used instead.
+
+\section{Dataset, preprocessing and representations}
+\DatasetTable
+CSV/directory labels agree: fake=0, real=1. The final byte-hash audit found no exact
+train/validation--test overlap, while identities/perceptual duplicates and demographic
+coverage remain unassessed. Preprocessing uses pinned ImageNet ResNet50 V2: RGB, resize
+232, centre crop 224, [0,1] conversion and ImageNet normalization. The backbone\cite{resnet}
+is frozen/eval (including BatchNorm); its final classifier is Identity and pooled
+features have dimension 2048. No stochastic augmentation occurs in the original source.
+Cached float32 vectors therefore preserve the input procedure; recipe/content hashes
+and direct-vs-cache parity prevent silent stale features.
+
+For $h_0=\phi(x)$, hidden layers use $h_l=\operatorname{LeakyReLU}_{0.2}(W_lh_{l-1}+b_l)$.
+The output is $s=w^Th_L+b$, $p=D(\phi(x))=\sigma(s)$, and $p\ge 0.5$ predicts real.
+Default widths are [512,256]; the recorded LOA configuration uses [128]. Hidden analysis
+takes $h_L$ before output Linear/Sigmoid. Raw head state dictionaries are inspected and
+loaded strictly; historical optimizer/membership/seed facts are not inferred from tensors.
+
+\section{Loss and optimization derivation}
+The Bernoulli likelihood $p^y(1-p)^{1-y}$ yields
+\begin{align}
+\ell(y,p)&=-y\log p-(1-y)\log(1-p),\\
+\ell(y,s)&=\log(1+e^s)-ys=\max(s,0)-ys+\log(1+e^{-|s|}),\\
+\frac{\partial\ell}{\partial s}&=\sigma(s)-y.
+\end{align}
+Training averages real/fake class BCE equally, with separate class batches. Adam updates
+only the head. The implemented legacy Sigmoid-probability BCE is preserved for evaluation,
+including its $-100$ log clamp and finite-precision saturation; stable logit BCE is not
+retroactively substituted after test. This convention affects probability-loss interpretation.
+
+\section{The actual LOA configuration search}
+LOA here means \textbf{Lyrebird}, not Lion. The source explicitly calls
+\texttt{algorithm="loa\_lyrebird"}; the canonical reference is\cite{loa}. It is outer
+hyperparameter search with inner Adam training, not a local implementation of direct
+metaheuristic neural-weight updates. Continuous candidate coordinates map to log-LR,
+rounded batch/depth/width-scale/decay indices. LR bounds are $[5\cdot10^{-5},1.6\cdot10^{-3}]$;
+batches/class are 32/64/128/256, depths 1--4 and width scales .25/.5/1/2 on the truncated
+[512,256,128,64] profile. Decays are $0,10^{-5},10^{-4},10^{-3},10^{-2}$. Duplicate decoded
+settings are cached. The criterion is $\arg\min_\theta L_{val}(\theta)$.
+The call fixes population 4 and seed 42; the archived team command used five search
+steps, 1,000 inner updates, 500 training/class and 50 validation/class. The recorded
+winner is LR $6.558\cdot10^{-5}$, batch/class 32, [128], decay $10^{-5}$, with Adam
+betas (.5,.999). Library internals were delegated, not independently rerun on the Mac.
+Legacy console scores are omitted from verified-result tables; the log establishes
+reported flags, not full historical training provenance.
+
+\section{Training protocol and Task 2 learning curves}
+One shuffled class ordering per seed defines nested balanced subsets:
+$S_{n,r}=\pi_{0,r}[1:n]\cup\pi_{1,r}[1:n]$. Each size/seed starts a fresh head; fixed
+model/optimizer settings and validation IDs make the completed quick comparison controlled
+with respect to declared conditions. A budget-dependent learning curve is
+\begin{equation}
+\widehat g_T(n)=R_{val}(A(S_{n,r};T)),\qquad
+\bar g(n)=\frac1R\sum_rg_r(n),\quad
+s_g=\sqrt{\frac{\sum_r(g_r-\bar g)^2}{R-1}}.
+\end{equation}
+SD is undefined when $R=1$. Matched updates do not exactly match processed examples or
+epochs, especially with different partial batches. Matched-epoch sensitivity is a separate
+protocol. Minimum validation BCE with earliest tie selects checkpoints; test is not used.
+\LearningCurveTable
+Accuracy rises on the three measured quick sizes, but validation BCE is non-monotonic.
+Exposure changes under fixed updates; no convergence/saturation law or general monotonic
+improvement follows. Full sizes/three training seeds remain planned, not fabricated.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.49\linewidth]{figures/learning_accuracy.pdf}
+\includegraphics[width=.49\linewidth]{figures/learning_losses.pdf}
+\caption{Measured single-seed quick results only. No across-seed SD exists; no full-grid extrapolation is plotted.}
+\end{figure}
+
+\section{PCA derivation and quantitative separation}
+Centre training features with $\mu$ and diagonalize the training covariance:
+\begin{equation}
+\Sigma=\frac{(X-\mu)^T(X-\mu)}{N_{tr}-1}=V\Lambda V^T,\quad
+u_k=V_k^T(z-\mu),\quad EVR_j=\frac{\lambda_j}{\sum_l\lambda_l}.
+\end{equation}
+The variance maximization constraint $v^Tv=1$ yields $\Sigma v=\lambda v$ by Lagrange
+multipliers. Means/axes are training-only; no validation standardization or whitening
+is fitted. One backbone PCA is shared across heads; distinct hidden spaces have separate
+PCA with unaligned signs/orientations/scales. Two backbone PCs retain 21.86\% training
+variance; 424 components retain 95\%.
+\begin{equation}
+S_W=\sum_c\sum_{i:y_i=c}\|z_i-\mu_c\|^2,\quad
+S_B=\sum_cn_c\|\mu_c-\mu\|^2,\quad J=\frac{S_B}{S_W}.
+\end{equation}
+Silhouette uses within/other-class distances; Davies--Bouldin compares cluster radii to
+centroid separation. These are Euclidean summaries, not the actual classifier.
+\SeparabilityTable
+Historical hidden silhouette decreases from 0.3310 to 0.2520;
+that does not prove worse classification, just as an attractive projection does not
+prove better classification. Different dimensions/scales preclude naive distance rankings.
+\begin{figure}[htbp]\centering
+\includegraphics[width=.49\linewidth]{figures/pca_backbone.pdf}
+\includegraphics[width=.49\linewidth]{figures/pca_variance.pdf}
+\caption{Validation projected using training-fitted PCA. Frozen coordinates are identical across models.}
+\end{figure}
+
+\section{t-SNE analysis and limits}
+For conditional Gaussian affinities $p_{j|i}$ and Student-t affinities $q_{ij}$,
+\begin{equation}
+p_{j|i}\propto e^{-\|x_i-x_j\|^2/(2\sigma_i^2)},\quad
+q_{ij}\propto(1+\|u_i-u_j\|^2)^{-1},\quad
+\mathcal L_{tSNE}=\sum_{ij}p_{ij}\log\frac{p_{ij}}{q_{ij}}.
+\end{equation}
+The implementation\cite{tsne} uses up to 50 training-fitted PCs before fitting t-SNE
+to the common validation sample. Six backbone settings span perplexities 15/30/50 and
+seeds 42/123; six hidden views use 30/42. This is twelve fits, not a full hidden sweep.
+Pre-PCA50 retains 74.60\% backbone training variance. Subsample trustworthiness spans
+0.9196--0.9291; it is local fidelity, not class accuracy. Global
+distances, densities and orientations are unreliable; no ordinary inverse/out-of-sample
+transform or t-SNE classifier boundary is supplied. Embedding seeds do not measure
+training-seed uncertainty. The same embedding is reused for all model-colour comparisons.
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{figures/tsne_sensitivity.pdf}
+\caption{Existing shared-backbone coordinates across settings. Real is blue, fake orange. No global separation or boundary claim is made.}
+\end{figure}
+
+\section{Actual PCA-restricted classifier and margins}
+The full boundary is $\{z:D(z)=0.5\}$. The plotted restriction is
+\begin{equation}
+\widehat z=\mu+V_2u,\qquad f(u)=D(\mu+V_2u),
+\end{equation}
+with omitted centred coordinates zero. The actual head evaluates inverse-PCA feature
+grid points; no surrogate is trained. Shared axes/limits/samples/probability scale enable
+comparison, but the plane is not the complete boundary or an image manifold. Agreement
+and mean $|D(z)-D(\hat z)|$ quantify decision distortion. MSE is $\|z-\hat z\|^2/d$.
+\SliceTable
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{figures/pca_classifier_slice.pdf}
+\caption{Actual 500/class baseline and LOA restrictions. Crosses are ORIGINAL high-dimensional errors; background scores belong to reconstructed points. Low fidelity forbids substituting this plane for the full classifier.}
+\end{figure}
+For original pre-Sigmoid logit $s$, signed margin $m=(2y-1)s$. Negative margins are
+strict errors; zero ties are separate because p at least .5 predicts real. Low confidence
+means $\max(p,1-p)<.6$, not calibrated error probability. Logits are extracted directly,
+not inverse-sigmoid recovered from saturated scores. Scales differ between heads.
+\MarginTable
+
+\section{Frozen final evaluation and statistical methods}
+The immutable protocol/checkpoint hashes were registered using training/validation
+before current test inference. C is primary by validation BCE; A/B/C are all reported
+without test-driven threshold/model changes. D has no verified trained checkpoint.
+A sensitivity excludes the two examples exposed in the first pipeline audit. Every
+head uses identical test IDs and real-positive threshold .5.
+\begin{align}
+Acc&=\frac{TP+TN}{N},& BAcc&=\tfrac12\left(\frac{TP}{TP+FN}+\frac{TN}{TN+FP}\right),\\
+Precision&=\frac{TP}{TP+FP},& Recall&=\frac{TP}{TP+FN},\\
+Specificity&=\frac{TN}{TN+FP},&F1&=\frac{2TP}{2TP+FP+FN}.
+\end{align}
+ROC-AUC gives half-credit tied positive/negative scores; PR-AUC is trapezoidal and
+prevalence-dependent, distinct from average precision. Paired class-stratified image
+bootstrap\cite{bootstrap} uses common resampling weights across all models, fixed
+prevalence and 2,000 replicates with percentile 95\% intervals. It excludes training-seed
+uncertainty and assumes adequate image independence. Exact McNemar\cite{mcnemar} uses
+$\min(1,2P[Bin(b+c,.5)\le\min(b,c)])$; Holm\cite{holm} adjusts the three predefined accuracy
+contrasts. Other metric intervals are pointwise, not globally simultaneous.
+\FinalTestTable
+\StatisticsTable
+B--A is +0.150 pp, CI [-0.080,+0.365], relative error reduction 0.785\%,
+with adjusted p=0.201679. The accuracy difference is inconclusive, not an equivalence
+finding. B has lower legacy BCE (0.5436 versus 1.2555), but saturation/clamping
+and uncalibrated scores limit interpretation. Extremely small p-values are retained in
+log/scientific notation, not interpreted as mathematical zero. C's higher performance
+cannot isolate data-size effects from unmatched historical conditions.
+\TimingTable
+\begin{figure}[htbp]\centering\includegraphics[width=.7\linewidth]{figures/final_accuracy.pdf}
+\caption{Frozen historical test results. Image-level confidence intervals do not establish causal optimization effects.}
+\end{figure}
+
+\section{Controlled ablation status and missing dependencies}
+\AblationPlanTable
+The planned study fixes IDs/seeds/features and matches updates, with a separate epoch
+sensitivity. Architecture changes necessarily change parameter dimensions. OFAT does
+not identify interactions/additive causal shares. No numeric long-run budget was
+approved, so no scientific ablation effects or full-data LOA result are reported.
+The runnable Colab launcher is budget-gated and resumes caches/checkpoints. Future
+configuration comparisons must first use validation and a separately frozen,
+non-adaptive confirmation plan; current test scores must not redesign the preregistration.
+No gradcam.py/Kepeng results exist locally; global PCA/margins cannot establish spatial
+facial-region attention, and no replacement findings were invented.
+
+\section{Threats to validity and future work}
+Historical seeds, membership, optimizer/backbone provenance and budgets are incomplete;
+validation reuse induces selection bias. A single quick training seed cannot measure
+training variance. Test image bootstrap cannot capture identities, distribution shift
+or pretrained overlap; exact bytes are not semantic independence. Balanced prevalence
+limits deployment interpretations. Probability saturation affects BCE, and timing is
+one M1/MPS measurement rather than an A100 benchmark. Separate PCA/t-SNE spaces are
+not aligned; t-SNE has no reliable global geometry or inverse, and the PCA plane has
+poor classifier fidelity. The baseline paper's dataset/adversarial protocol differs.
+These are descriptive project results, not novel algorithms or state-of-the-art claims.
+
+Future work is to complete the registered full-size/three-seed curves, matched-budget
+OFAT and epoch sensitivities within an approved budget; validate genuine Model D; obtain
+actual Grad-CAM dependencies; and evaluate calibration, identity-aware uncertainty and
+external-generator shift. If redesigning after viewing this test, use a fresh independent
+corpus. No missing result is simulated or inferred from a folder name.
+
+\section{Contribution and reproducibility}
+Assigned Tasks 2/3 produced nested/cache/resume protocols, bounded learning curves,
+training-only representation fits, shared versus model-specific plots, actual classifier
+restrictions and margin/fidelity measurements. The team supplied the original scripts
+and checkpoints; human attribution remains subject to team review. This report adds
+traceable packaging and does not assert sole authorship or novelty.
+
+Run \texttt{build\_research\_report.py} from any directory to rebuild tables/figures/prose
+from verified CSV/JSON/NPZ. No inference or training runs during packaging. The manifest
+records completed, historical, planned, smoke-only and missing-dependency categories.
+The README documents native Mac setup, cached training/evaluation, notebooks and Colab.
+No automatic GitHub push is performed. Full numeric sources and figures accompany this
+report; Markdown documents contain expanded methods, results and discussion.
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{paper} G. Kalaimani, G. Kavitha, Selvan Chinnaiyan, and Srikanth Mylapalli. Optimally configured generative adversarial networks to distinguish real and AI-generated human faces. Signal, Image and Video Processing 18, 7921--7938 (2024). \url{https://doi.org/10.1007/s11760-024-03440-6}.
+\bibitem{resnet} Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. Deep Residual Learning for Image Recognition. CVPR, 770--778 (2016). \url{https://openaccess.thecvf.com/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html}.
+\bibitem{loa} Mohammad Dehghani, Gulnara Bektemyssova, Zeinab Montazeri, Galymzhan Shaikemelev, Om Parkash Malik, and Gaurav Dhiman. Lyrebird Optimization Algorithm: A New Bio-Inspired Metaheuristic Algorithm for Solving Optimization Problems. Biomimetics 8(6), 507 (2023). \url{https://doi.org/10.3390/biomimetics8060507}.
+\bibitem{tsne} Laurens van der Maaten and Geoffrey Hinton. Visualizing Data using t-SNE. Journal of Machine Learning Research 9(86), 2579--2605 (2008). \url{https://www.jmlr.org/papers/v9/vandermaaten08a.html}.
+\bibitem{bootstrap} Bradley Efron. Bootstrap Methods: Another Look at the Jackknife. The Annals of Statistics 7(1), 1--26 (1979). \url{https://doi.org/10.1214/aos/1176344552}.
+\bibitem{mcnemar} Quinn McNemar. Note on the sampling error of the difference between correlated proportions or percentages. Psychometrika 12, 153--157 (1947). \url{https://doi.org/10.1007/BF02295996}.
+\bibitem{holm} Sture Holm. A Simple Sequentially Rejective Multiple Test Procedure. Scandinavian Journal of Statistics 6(2), 65--70 (1979). \url{https://www.jstor.org/stable/4615733}.
+\end{thebibliography}
+\end{document}

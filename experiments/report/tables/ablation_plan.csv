@@ -1,0 +1,7 @@
+Configuration,LR,Batch/class,Decay,Hidden widths,Result
+baseline,0.0002,64,0,"512,256",Pending; not measured
+learning rate only,6.558e-05,64,0,"512,256",Pending; not measured
+batch size only,0.0002,32,0,"512,256",Pending; not measured
+weight decay only,0.0002,64,1e-05,"512,256",Pending; not measured
+architecture only,0.0002,64,0,128,Pending; not measured
+complete LOA,6.558e-05,32,1e-05,128,Pending; not measured

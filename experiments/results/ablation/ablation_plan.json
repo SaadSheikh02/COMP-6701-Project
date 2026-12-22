@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "registered_utc": "2026-11-28T20:30:45.890507+00:00",
+  "training_per_class": 500,
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "validation_per_class": 2000,
+  "validation_seed": 42,
+  "optimizer": "Adam",
+  "primary_protocol": "matched_optimizer_steps",
+  "optimizer_steps": 5000,
+  "validate_every_steps": 250,
+  "epoch_sensitivity_epochs": 100,
+  "validate_every_epochs": 5,
+  "threshold": 0.5,
+  "selection": "minimum validation BCE; earliest-update tie",
+  "variants": {
+    "baseline": {
+      "hidden_widths": [
+        512,
+        256
+      ],
+      "learning_rate": 0.0002,
+      "batch_size_per_class": 64,
+      "betas": [
+        0.5,
+        0.999
+      ],
+      "weight_decay": 0.0
+    },
+    "learning_rate_only": {
+      "hidden_widths": [
+        512,
+        256
+      ],
+      "learning_rate": 6.558e-05,
+      "batch_size_per_class": 64,
+      "betas": [
+        0.5,
+        0.999
+      ],
+      "weight_decay": 0.0
+    },
+    "batch_size_only": {
+      "hidden_widths": [
+        512,
+        256
+      ],
+      "learning_rate": 0.0002,
+      "batch_size_per_class": 32,
+      "betas": [
+        0.5,
+        0.999
+      ],
+      "weight_decay": 0.0
+    },
+    "weight_decay_only": {
+      "hidden_widths": [
+        512,
+        256
+      ],
+      "learning_rate": 0.0002,
+      "batch_size_per_class": 64,
+      "betas": [
+        0.5,
+        0.999
+      ],
+      "weight_decay": 1e-05
+    },
+    "architecture_only": {
+      "hidden_widths": [
+        128
+      ],
+      "learning_rate": 0.0002,
+      "batch_size_per_class": 64,
+      "betas": [
+        0.5,
+        0.999
+      ],
+      "weight_decay": 0.0
+    },
+    "complete_LOA": {
+      "hidden_widths": [
+        128
+      ],
+      "learning_rate": 6.558e-05,
+      "batch_size_per_class": 32,
+      "betas": [
+        0.5,
+        0.999
+      ],
+      "weight_decay": 1e-05
+    }
+  },
+  "backbone": "frozen ResNet50 IMAGENET1K_V2, deterministic weights.transforms()",
+  "membership": "Task2 shuffled class prefixes without replacement; fixed within seed across ALL configurations",
+  "initialization": "fresh head per configuration/seed; same seed reset. Identical weights for matching architectures; dimensions differ for architecture ablation.",
+  "batch_caveat": "Matched steps changes processed examples/passes when batch size changes. Matched epochs is a separate sensitivity, not simultaneous control of both quantities.",
+  "contrasts": "Each one-group change vs baseline and complete LOA; interactions are not identified by OFAT alone.",
+  "scientific_status": "planned, not trained; no approved long-run budget supplied",
+  "validation_rule": "All configuration/seed runs reported on validation before any future frozen test protocol. Never select configuration/seed by test scores.",
+  "current_test_exclusion": "No new scientific ablation checkpoint is in the current historical A/B/C final test cohort.",
+  "model_D_status": "not available; full-data LOA is a future separately registered run, not inferred from architecture",
+  "source_hashes": {
+    "supervised.py": "92cc0a93c602284ce2e1a9b7779cfb9f78c430a3a66851d25e83ce3e46030a5c",
+    "search_supervised.py": "4a7fa1aecb212b44a585d3b79574eda669837b47b77ad9f220cba64bdaa91db0",
+    "experiment_resullts.txt": "196346ec7e19896d6129dd16b382606798bdacdee2b3a332fe35ececfc9ebc84"
+  }
+}

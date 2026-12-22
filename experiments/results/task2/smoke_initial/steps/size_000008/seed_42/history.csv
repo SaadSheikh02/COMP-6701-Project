@@ -1,0 +1,3 @@
+optimizer_updates,epochs_completed,epoch_fraction,examples_seen_per_class,training_batch_bce,bce,accuracy,real_accuracy,fake_accuracy,precision,recall,specificity,f1,balanced_accuracy,roc_auc,pr_auc,average_precision,tn,fp,fn,tp
+2,2,2.0,16,0.6732967495918274,0.6816220230041996,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.75,0.7369047619047618,0.7633928571428571,6,2,2,6
+4,4,4.0,32,0.6596521735191345,0.6793796411432753,0.8125,0.875,0.75,0.7777777777777778,0.875,0.75,0.8235294117647058,0.8125,0.765625,0.7469742063492063,0.7731150793650794,6,2,1,7

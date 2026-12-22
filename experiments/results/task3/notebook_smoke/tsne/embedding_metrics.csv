@@ -1,0 +1,8 @@
+representation,perplexity,seed,n,pre_PCA_components,pre_PCA_training_variance,kl_divergence,iterations,elapsed_seconds,trustworthiness_k10,trustworthiness_n,trustworthiness_reference
+backbone,30.0,42,60,50,0.7460219601501077,0.352190226316452,299,0.07468412490561604,0.8365917602996255,60,train-PCA-reduced features; same fixed sample
+default_hidden,30.0,42,60,50,0.992556560172436,0.03527780622243881,299,0.035754125099629164,0.9929213483146068,60,train-PCA-reduced features; same fixed sample
+train_500_hidden,30.0,42,60,50,0.9982446582805888,0.028211532160639763,299,0.03094741702079773,0.9920224719101124,60,train-PCA-reduced features; same fixed sample
+train_500_loa_hidden,30.0,42,60,50,0.9744109238130786,0.06464595347642899,299,0.030767332995310426,0.976629213483146,60,train-PCA-reduced features; same fixed sample
+task2_quick_size_000050_seed_42_hidden,30.0,42,60,50,0.913643923345623,0.15896230936050415,299,0.02994974993634969,0.9213857677902622,60,train-PCA-reduced features; same fixed sample
+task2_quick_size_000100_seed_42_hidden,30.0,42,60,50,0.9010736324450724,0.16347113251686096,299,0.029681832995265722,0.9338202247191011,60,train-PCA-reduced features; same fixed sample
+task2_quick_size_000500_seed_42_hidden,30.0,42,60,50,0.9101836789155163,0.15383180975914001,299,0.03431341703981161,0.9378277153558052,60,train-PCA-reduced features; same fixed sample

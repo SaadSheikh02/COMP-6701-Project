@@ -1,0 +1,4 @@
+Contrast,Accuracy delta (pp),Paired 95% CI (pp),Error reduction (%),Holm McNemar p
+B - A,+0.150,"[-0.080, +0.365]",+0.785,0.201679
+C - A,+12.845,"[+12.280, +13.415]",+67.216,Underflow; see log-p CSV
+C - B,+12.695,"[+12.150, +13.265]",+66.957,Underflow; see log-p CSV

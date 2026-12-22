@@ -1,0 +1,153 @@
+{
+  "config": {
+    "schema_version": 1,
+    "paths": {
+      "data_root": "/Users/avneep/Concordia/Fall 2026/COMP6701/project/dataset/real_vs_fake/real-vs-fake",
+      "cache_root": "/Users/avneep/Concordia/Fall 2026/COMP6701/project/COMP-6701-Project-main/experiments/cache/task2",
+      "output_root": "/Users/avneep/Concordia/Fall 2026/COMP6701/project/COMP-6701-Project-main/experiments/results/task2"
+    },
+    "model": {
+      "hidden_widths": [
+        128
+      ],
+      "learning_rate": 6.558e-05,
+      "batch_size_per_class": 32,
+      "betas": [
+        0.5,
+        0.999
+      ],
+      "weight_decay": 1e-05
+    },
+    "validation": {
+      "seed": 42,
+      "batch_size": 512,
+      "criterion": "minimum_bce_earliest_tie"
+    },
+    "modes": {
+      "smoke": {
+        "sizes_per_class": [
+          4,
+          8
+        ],
+        "seeds": [
+          42
+        ],
+        "validation_per_class": 8,
+        "optimizer_steps": 4,
+        "epochs": 2,
+        "validate_every_steps": 2,
+        "validate_every_epochs": 1
+      },
+      "quick": {
+        "sizes_per_class": [
+          50,
+          100,
+          500
+        ],
+        "seeds": [
+          42
+        ],
+        "validation_per_class": 100,
+        "optimizer_steps": 100,
+        "epochs": 5,
+        "validate_every_steps": 25,
+        "validate_every_epochs": 1
+      },
+      "full": {
+        "sizes_per_class": [
+          50,
+          100,
+          250,
+          500,
+          1000,
+          2000,
+          5000,
+          10000,
+          "full"
+        ],
+        "seeds": [
+          42,
+          123,
+          2026
+        ],
+        "validation_per_class": "full",
+        "optimizer_steps": 10000,
+        "epochs": 100,
+        "validate_every_steps": 250,
+        "validate_every_epochs": 5
+      }
+    },
+    "mode": "smoke",
+    "experiment": {
+      "sizes_per_class": [
+        4,
+        8
+      ],
+      "seeds": [
+        42
+      ],
+      "validation_per_class": 8,
+      "optimizer_steps": 4,
+      "epochs": 2,
+      "validate_every_steps": 2,
+      "validate_every_epochs": 1
+    }
+  },
+  "cache_key": "d6b8bf1a150c8771cbb925f3e7dfacd5676b8caf5db863073f4ddc6d9d22dd7c",
+  "runs": [
+    {
+      "seed": 42,
+      "size_per_class": 4,
+      "train_rows": [
+        14,
+        10,
+        13,
+        11,
+        2,
+        4,
+        3,
+        0
+      ]
+    },
+    {
+      "seed": 42,
+      "size_per_class": 8,
+      "train_rows": [
+        14,
+        10,
+        13,
+        11,
+        12,
+        15,
+        8,
+        9,
+        2,
+        4,
+        3,
+        0,
+        1,
+        5,
+        7,
+        6
+      ]
+    }
+  ],
+  "valid_rows": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ]
+}

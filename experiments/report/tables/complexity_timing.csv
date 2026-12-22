@@ -1,0 +1,4 @@
+Model,Head parameters,Shared backbone (s),Head-only (s),Standalone estimate (s)
+A,1180673,250.82,1.720,252.54
+B,262401,250.82,0.951,251.77
+C,1180673,250.82,1.178,252.00

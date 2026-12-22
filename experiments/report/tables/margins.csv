@@ -1,0 +1,4 @@
+Model,Negative margin (%),Low confidence (%),Median margin,Confidence on errors
+A,18.075,2.800,8.4174,0.9036
+B,17.700,5.325,3.5067,0.8160
+C,6.775,2.375,6.5834,0.8079

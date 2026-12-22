@@ -1,0 +1,237 @@
+{
+  "train_only_PCA": true,
+  "train_per_class": 20,
+  "valid_per_class": 20,
+  "pca_fit_paths": [
+    "train/real/46551.jpg",
+    "train/real/16373.jpg",
+    "train/real/42786.jpg",
+    "train/real/21001.jpg",
+    "train/real/40512.jpg",
+    "train/real/69107.jpg",
+    "train/real/11186.jpg",
+    "train/real/11938.jpg",
+    "train/real/64092.jpg",
+    "train/real/38617.jpg",
+    "train/real/51666.jpg",
+    "train/real/65181.jpg",
+    "train/real/58966.jpg",
+    "train/real/17350.jpg",
+    "train/real/13094.jpg",
+    "train/real/21500.jpg",
+    "train/real/50652.jpg",
+    "train/real/43478.jpg",
+    "train/real/62626.jpg",
+    "train/real/07610.jpg",
+    "train/fake/H60HS41WSC.jpg",
+    "train/fake/K17MXHDTZP.jpg",
+    "train/fake/HUOUWTKJFC.jpg",
+    "train/fake/30E3R1ZCKR.jpg",
+    "train/fake/9PJ7F1BMYS.jpg",
+    "train/fake/OQJQ11JN6J.jpg",
+    "train/fake/YRZGFVK8FN.jpg",
+    "train/fake/YF2L53K58J.jpg",
+    "train/fake/UTIT9SVN77.jpg",
+    "train/fake/71CQIMUVM8.jpg",
+    "train/fake/WH6I4ZG8JU.jpg",
+    "train/fake/J95RPQP3BM.jpg",
+    "train/fake/9PLWP7KLY4.jpg",
+    "train/fake/FHLQN9ZLWE.jpg",
+    "train/fake/I21SJ5RJ0N.jpg",
+    "train/fake/FXUI92IBJC.jpg",
+    "train/fake/5T3PIBDOFV.jpg",
+    "train/fake/3N72GB0AAU.jpg",
+    "train/fake/ZVXBE96LPI.jpg",
+    "train/fake/AV94FIHDBG.jpg"
+  ],
+  "shared_backbone_coordinates_bitwise_identical": true,
+  "correct_class_mapping": {
+    "fake": 0,
+    "real": 1
+  },
+  "hidden_split_forward_exact": true,
+  "cache_reused_rows": 40,
+  "newly_extracted_rows": 40,
+  "direct_cached_feature_max_abs_difference": 0.0,
+  "test_data_accessed": false,
+  "silhouette_sample_size": 20,
+  "checkpoint_architectures": {
+    "default": {
+      "format": "raw_head_state_dict",
+      "hidden_widths": [
+        512,
+        256
+      ],
+      "input_dim": 2048,
+      "output_dim": 1,
+      "activation": "LeakyReLU(0.2), Sigmoid",
+      "sha256": "0b18bcf7ee86d97cceb29f0eb44a9f669d9b8d5cff7879550c147518b2463368",
+      "parameter_shapes": {
+        "model.0.weight": [
+          512,
+          2048
+        ],
+        "model.0.bias": [
+          512
+        ],
+        "model.2.weight": [
+          256,
+          512
+        ],
+        "model.2.bias": [
+          256
+        ],
+        "model.4.weight": [
+          1,
+          256
+        ],
+        "model.4.bias": [
+          1
+        ]
+      }
+    },
+    "train_500": {
+      "format": "raw_head_state_dict",
+      "hidden_widths": [
+        512,
+        256
+      ],
+      "input_dim": 2048,
+      "output_dim": 1,
+      "activation": "LeakyReLU(0.2), Sigmoid",
+      "sha256": "11edb34ce0893250ea081a03d1ce1383ecf8e2ca605b4a9c1a0c58fcb6e4f29c",
+      "parameter_shapes": {
+        "model.0.weight": [
+          512,
+          2048
+        ],
+        "model.0.bias": [
+          512
+        ],
+        "model.2.weight": [
+          256,
+          512
+        ],
+        "model.2.bias": [
+          256
+        ],
+        "model.4.weight": [
+          1,
+          256
+        ],
+        "model.4.bias": [
+          1
+        ]
+      }
+    },
+    "train_500_loa": {
+      "format": "raw_head_state_dict",
+      "hidden_widths": [
+        128
+      ],
+      "input_dim": 2048,
+      "output_dim": 1,
+      "activation": "LeakyReLU(0.2), Sigmoid",
+      "sha256": "03be4744d0a6d7f615747e9a4eefaf632f580c37417bf054aed62cb7aa36b857",
+      "parameter_shapes": {
+        "model.0.weight": [
+          128,
+          2048
+        ],
+        "model.0.bias": [
+          128
+        ],
+        "model.2.weight": [
+          1,
+          128
+        ],
+        "model.2.bias": [
+          1
+        ]
+      }
+    },
+    "task2_quick_size_000050_seed_42": {
+      "format": "raw_head_state_dict",
+      "hidden_widths": [
+        128
+      ],
+      "input_dim": 2048,
+      "output_dim": 1,
+      "activation": "LeakyReLU(0.2), Sigmoid",
+      "sha256": "e774bcf70d932a558424104750e21e05d0fa376e34b55cbf17bc531ff5525796",
+      "parameter_shapes": {
+        "model.0.weight": [
+          128,
+          2048
+        ],
+        "model.0.bias": [
+          128
+        ],
+        "model.2.weight": [
+          1,
+          128
+        ],
+        "model.2.bias": [
+          1
+        ]
+      }
+    },
+    "task2_quick_size_000100_seed_42": {
+      "format": "raw_head_state_dict",
+      "hidden_widths": [
+        128
+      ],
+      "input_dim": 2048,
+      "output_dim": 1,
+      "activation": "LeakyReLU(0.2), Sigmoid",
+      "sha256": "c6da43534c79addc641f6ec16f5e28932c89b243d166bb4a85119fb2b8dd1c23",
+      "parameter_shapes": {
+        "model.0.weight": [
+          128,
+          2048
+        ],
+        "model.0.bias": [
+          128
+        ],
+        "model.2.weight": [
+          1,
+          128
+        ],
+        "model.2.bias": [
+          1
+        ]
+      }
+    },
+    "task2_quick_size_000500_seed_42": {
+      "format": "raw_head_state_dict",
+      "hidden_widths": [
+        128
+      ],
+      "input_dim": 2048,
+      "output_dim": 1,
+      "activation": "LeakyReLU(0.2), Sigmoid",
+      "sha256": "af15ef07f68846860ab1cad77b2cd0bcfd3bb61dca96af0cba9df66a5ad61800",
+      "parameter_shapes": {
+        "model.0.weight": [
+          128,
+          2048
+        ],
+        "model.0.bias": [
+          128
+        ],
+        "model.2.weight": [
+          1,
+          128
+        ],
+        "model.2.bias": [
+          1
+        ]
+      }
+    }
+  },
+  "versions": {
+    "torch": "2.6.0",
+    "torchvision": "0.21.0",
+    "numpy": "2.2.6"
+  }
+}

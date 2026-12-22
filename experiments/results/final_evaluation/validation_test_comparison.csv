@@ -1,0 +1,4 @@
+model,validation_n,test_n,validation_accuracy,test_accuracy,test_minus_validation_accuracy_pp
+A,4000,20000,0.81925,0.8089,-1.0350000000000081
+B,4000,20000,0.823,0.8104,-1.2599999999999945
+C,4000,20000,0.93225,0.93735,0.5099999999999993

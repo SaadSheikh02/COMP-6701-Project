@@ -1,0 +1,12 @@
+# Python 3.11, native Apple Silicon. No CUDA index on macOS.
+torch==2.6.0
+torchvision==0.21.0
+numpy==2.2.6
+scipy==1.15.3
+scikit-learn==1.7.2
+pandas==2.3.3
+Pillow==11.3.0
+matplotlib==3.10.8
+pypdf==6.4.0
+PyYAML==6.0.3
+tqdm==4.67.1

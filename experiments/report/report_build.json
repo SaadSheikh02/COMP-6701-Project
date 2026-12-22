@@ -1,0 +1,24 @@
+{
+  "generated_utc": "2026-11-28T21:04:45.562589+00:00",
+  "generator_sha256": "7a17061b79ab04620326687ab3b6c0ee5c102705da8d98f5490001f4a28903e4",
+  "result_policy": "Existing verified output files only; no new training/inference; no unverified legacy-score result table",
+  "source_manifest_sha256": "8bdad7aeb8bb85932949fd9fd7a4508eae32d43b12bfd83ef1ccac1383fff01b",
+  "experiment_rows": 35,
+  "figure_pairs": 17,
+  "tables": [
+    "dataset",
+    "learning_curve",
+    "final_test",
+    "statistics",
+    "slice_fidelity",
+    "margins",
+    "ablation_plan",
+    "complexity_timing",
+    "separability"
+  ],
+  "algorithm": "Lyrebird (loa_lyrebird), not Lion",
+  "scientific_ablation_effects_available": false,
+  "Model_D_available": false,
+  "GradCAM_Kepeng_available": false,
+  "git_push_performed": false
+}
