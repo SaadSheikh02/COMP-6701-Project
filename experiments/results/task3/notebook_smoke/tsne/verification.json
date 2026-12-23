@@ -1,0 +1,11 @@
+{
+  "shared_backbone_embedding_once_per_perplexity_seed": true,
+  "balanced_samples_per_class": 30,
+  "embeddings": 7,
+  "labels_only_used_for_colour_and_balanced_sampling": true,
+  "pre_PCA_fit_split": "train",
+  "tSNE_fit_split": "valid",
+  "test_access": false,
+  "no_inverse_or_classifier_boundary": true,
+  "hidden_default_scope": "perplexity30 seed42; enable --hidden-sweep for all combinations"
+}

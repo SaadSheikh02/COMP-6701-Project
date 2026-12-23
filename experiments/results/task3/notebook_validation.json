@@ -1,0 +1,18 @@
+{
+  "notebook_cells": 10,
+  "all_code_cells_executed": true,
+  "embedded_sources_match_current_files": true,
+  "local_backend": "mps for heads; CPU for sklearn t-SNE",
+  "remote_Drive_A100": "Implemented but not tested remotely",
+  "figures": {
+    "tsne/figures": 30,
+    "decision_boundary": 4,
+    "margin_analysis": 3
+  },
+  "png_dpi": 300,
+  "matching_PDF": true,
+  "repeated_smoke_embedding_max_abs_difference": 0.0,
+  "repeated_smoke_embedding_exact": true,
+  "complete_embeddings_reused_in_notebook": true,
+  "no_new_training_image_extraction_or_test_access": true
+}

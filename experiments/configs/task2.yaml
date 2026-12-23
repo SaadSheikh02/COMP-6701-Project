@@ -1,0 +1,43 @@
+schema_version: 1
+# Paths are relative to the project/ workspace, independently of current directory.
+paths:
+  data_root: dataset/real_vs_fake/real-vs-fake
+  cache_root: COMP-6701-Project-main/experiments/cache/task2
+  output_root: COMP-6701-Project-main/experiments/results/task2
+model:
+  hidden_widths: [128]
+  learning_rate: 0.00006558
+  batch_size_per_class: 32
+  betas: [0.5, 0.999]
+  weight_decay: 0.00001
+validation:
+  seed: 42
+  batch_size: 512
+  criterion: minimum_bce_earliest_tie
+modes:
+  smoke:
+    sizes_per_class: [4, 8]
+    seeds: [42]
+    validation_per_class: 8
+    optimizer_steps: 4
+    epochs: 2
+    validate_every_steps: 2
+    validate_every_epochs: 1
+  quick:
+    sizes_per_class: [50, 100, 500]
+    seeds: [42]
+    validation_per_class: 100
+    optimizer_steps: 100
+    epochs: 5
+    validate_every_steps: 25
+    validate_every_epochs: 1
+  full:
+    sizes_per_class: [50, 100, 250, 500, 1000, 2000, 5000, 10000, full]
+    seeds: [42, 123, 2026]
+    validation_per_class: full
+    optimizer_steps: 10000
+    epochs: 100
+    validate_every_steps: 250
+    validate_every_epochs: 5
+# No early stopping or scheduler. Primary protocol: matched optimizer steps.
+# Epoch sensitivity uses the same model/optimizer, different budget protocol.

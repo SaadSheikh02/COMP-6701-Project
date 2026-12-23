@@ -1,0 +1,41 @@
+{
+  "validated_utc": "2026-11-28T21:04:56.684419+00:00",
+  "source_hashes_verified": 70,
+  "tests_passed": 26,
+  "python_files_syntax_checked": 32,
+  "notebooks": {
+    "COMP6701_Task2_Learning_Curve.ipynb": {
+      "schema_valid": true,
+      "embedded_sources_current": true,
+      "code_cells": 9,
+      "saved_execution_counts_present": true,
+      "current_validation_reexecuted": false,
+      "remote_A100_validated": false
+    },
+    "COMP6701_Task3_Decision_Analysis.ipynb": {
+      "schema_valid": true,
+      "embedded_sources_current": true,
+      "code_cells": 6,
+      "saved_execution_counts_present": true,
+      "current_validation_reexecuted": false,
+      "remote_A100_validated": false
+    }
+  },
+  "compiled_PDF_pages": 11,
+  "compiled_PDF_sha256": "b647a20ad1f8a7f5510a779fa8d6a15522d4d653d3beafb9131fa33984f846bb",
+  "latex_unresolved_references": false,
+  "latex_overfull_boxes": false,
+  "figure_pairs": 17,
+  "numerical_metrics_recomputed_from_saved_predictions": true,
+  "team_checkpoint_files_present": 55,
+  "report_generation_trained_models": false,
+  "report_generation_ran_test_image_inference": false,
+  "git_push_performed": false,
+  "limitations": [
+    "Full multi-seed learning curve unrun",
+    "Controlled scientific ablations untrained",
+    "Model D checkpoint unavailable",
+    "Grad-CAM/Kepeng dependency unavailable",
+    "Remote Colab execution unvalidated"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "scope": "Implementation smoke only; not research results",
+  "device": "mps",
+  "cache_rows": 32,
+  "feature_and_score_parity": {
+    "passed": true,
+    "rows": [
+      0,
+      1,
+      8,
+      9,
+      24,
+      25,
+      16,
+      17
+    ],
+    "feature_max_abs_difference": 0.0,
+    "score_max_abs_difference": 0.0,
+    "feature_rtol": 0.0001,
+    "feature_atol": 2e-05,
+    "score_rtol": 1e-05,
+    "score_atol": 2e-06,
+    "checkpoint_sha256": "03be4744d0a6d7f615747e9a4eefaf632f580c37417bf054aed62cb7aa36b857",
+    "checkpoint": "/Users/avneep/Concordia/Fall 2026/COMP6701/project/COMP-6701-Project-main/checkpoints_model5_train_per_class_500_after_loa/discriminator_3000.pt",
+    "direct_real_scores": [
+      5.348576814867556e-05,
+      0.3913758397102356,
+      0.908352792263031,
+      0.7344550490379333,
+      0.054401084780693054,
+      0.9416944980621338,
+      0.8475686311721802,
+      0.98848956823349
+    ],
+    "cached_real_scores": [
+      5.348576814867556e-05,
+      0.3913758397102356,
+      0.908352792263031,
+      0.7344550490379333,
+      0.054401084780693054,
+      0.9416944980621338,
+      0.8475686311721802,
+      0.98848956823349
+    ]
+  },
+  "unit_tests_passed": 5,
+  "protocols": {
+    "steps": {
+      "completed_runs": 2,
+      "updates_per_run": 4,
+      "nested": true,
+      "fresh_initialization_paired_by_seed": true,
+      "strict_best_head_load": true
+    },
+    "epochs": {
+      "completed_runs": 2,
+      "updates_per_run": 2,
+      "nested": true,
+      "fresh_initialization_paired_by_seed": true,
+      "strict_best_head_load": true
+    }
+  },
+  "validation_identical_across_runs": true,
+  "original_scripts_and_candidate_hashes_unchanged": true,
+  "quick_and_full_not_run": true,
+  "test_split_not_accessed_by_pipeline": true
+}

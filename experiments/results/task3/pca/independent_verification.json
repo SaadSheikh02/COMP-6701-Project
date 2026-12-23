@@ -1,0 +1,16 @@
+{
+  "train_fit_means_independently_verified": true,
+  "validation_transform_replay": true,
+  "all_six_models_share_validation_order_labels_and_backbone_coordinates": true,
+  "rows_predictions": 24000,
+  "quantitative_metric_rows": 21,
+  "explained_variance_sums_to_one": true,
+  "all_eight_figure_pairs_valid": true,
+  "png_dpi": 300,
+  "legacy_evaluation_accuracy_AUC_BCE_reproduced": true,
+  "official_backbone_weight_SHA256_prefix_valid": true,
+  "task2_existing_artifacts_unchanged": true,
+  "test_data_accessed": false,
+  "original_and_Task2_checkpoint_SHA256s_match_prior_provenance": true,
+  "silhouette_sample_identifiers_saved": true
+}

@@ -1,0 +1,3 @@
+size_per_class,total_training_images,seeds_completed,seeds_planned,accuracy_mean,accuracy_std,balanced_accuracy_mean,balanced_accuracy_std,bce_mean,bce_std,roc_auc_mean,roc_auc_std,pr_auc_mean,pr_auc_std,f1_mean,f1_std,real_accuracy_mean,real_accuracy_std,fake_accuracy_mean,fake_accuracy_std
+4,8,1,1,0.75,,0.75,,0.6824956530251582,,0.703125,,0.7163919413919413,,0.75,,0.75,,0.75,
+8,16,1,1,0.75,,0.75,,0.6816220230041996,,0.75,,0.7369047619047618,,0.75,,0.75,,0.75,

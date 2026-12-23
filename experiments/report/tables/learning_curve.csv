@@ -1,0 +1,4 @@
+Train/class,Train total,Train acc (%),Valid acc (%),ROC-AUC,F1,Epochs,Across-seed SD
+50,100,95.00,69.00,0.7651,0.6353,50.000,NA (one seed)
+100,200,89.00,69.50,0.7707,0.6738,25.000,NA (one seed)
+500,1000,77.10,73.00,0.7854,0.7128,6.256,NA (one seed)

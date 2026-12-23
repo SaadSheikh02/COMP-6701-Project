@@ -1,0 +1,16 @@
+model_a,model_b,decision_disagreements,probability_mean_abs_difference,shared_backbone_coordinates_identical
+default,train_500,694,0.1750969839078997,True
+default,train_500_loa,675,0.18170092217956468,True
+default,task2_quick_size_000050_seed_42,1199,0.39933822332698266,True
+default,task2_quick_size_000100_seed_42,1166,0.4077893250175134,True
+default,task2_quick_size_000500_seed_42,1044,0.3958682318702654,True
+train_500,train_500_loa,93,0.05823955720208521,True
+train_500,task2_quick_size_000050_seed_42,1137,0.395392845547152,True
+train_500,task2_quick_size_000100_seed_42,1064,0.4040990820437197,True
+train_500,task2_quick_size_000500_seed_42,890,0.3889464498407666,True
+train_500_loa,task2_quick_size_000050_seed_42,1116,0.34477662553287103,True
+train_500_loa,task2_quick_size_000100_seed_42,1043,0.35281800168401556,True
+train_500_loa,task2_quick_size_000500_seed_42,853,0.33705508342406704,True
+task2_quick_size_000050_seed_42,task2_quick_size_000100_seed_42,371,0.03745405495166779,True
+task2_quick_size_000050_seed_42,task2_quick_size_000500_seed_42,645,0.05415480610355735,True
+task2_quick_size_000100_seed_42,task2_quick_size_000500_seed_42,522,0.03984361256286502,True

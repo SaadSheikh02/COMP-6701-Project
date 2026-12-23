@@ -1,0 +1,18 @@
+{
+  "models_verified": [
+    "default",
+    "train_500",
+    "train_500_loa"
+  ],
+  "prediction_rows": 12000,
+  "manifest_images": 4000,
+  "metrics_recomputed": true,
+  "identical_manifests": true,
+  "replay_max_absolute_score_difference": 0.0,
+  "replay_predictions_exactly_equal": true,
+  "reconstructed_prior_LOA_subset_overlap": {
+    "fake": 14,
+    "real": 50
+  },
+  "prior_LOA_overlap_caveat": "Reconstructed using current sorted validation inventory and legacy seed42 sampling; historical membership not saved."
+}

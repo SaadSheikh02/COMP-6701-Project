@@ -1,0 +1,4 @@
+# Local notebook execution tests; Colab already provides a notebook kernel.
+nbformat==5.10.4
+nbclient==0.10.2
+ipykernel==6.30.1

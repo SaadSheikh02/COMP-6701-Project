@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "mode": "smoke",
+  "size_per_class": 8,
+  "seed": 42,
+  "cache_key": "ef4a8cd0c8f24fa910be936f1dce5e9e34daa32fd1a20b17becf66fa46e33b57",
+  "train_rows": [
+    14,
+    10,
+    13,
+    11,
+    12,
+    15,
+    8,
+    9,
+    2,
+    4,
+    3,
+    0,
+    1,
+    5,
+    7,
+    6
+  ],
+  "validation_rows": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "model": {
+    "hidden_widths": [
+      128
+    ],
+    "learning_rate": 6.558e-05,
+    "batch_size_per_class": 32,
+    "betas": [
+      0.5,
+      0.999
+    ],
+    "weight_decay": 1e-05
+  },
+  "validation": {
+    "seed": 42,
+    "batch_size": 512,
+    "criterion": "minimum_bce_earliest_tie"
+  },
+  "protocol": "steps",
+  "total_updates": 4,
+  "validate_every_updates": 2,
+  "torch": "2.6.0",
+  "numpy": "2.2.6",
+  "python": "3.11.9",
+  "source_hashes": {
+    "task2_learning_curve.py": "152016706d217bcc289ff3f633742c58b6bab9a439ae683f70e1fe8ed842c602",
+    "common.py": "1e1a68edad496328c8ed0b7b03c67c9f6d976add182da42dc31330793bb66915",
+    "task2_support.py": "31a7166cf02c86cc5380be06c37dfa7abceeeb6cde4e65b382e602dac5c88f5a",
+    "evaluate_checkpoints.py": "9517312820c2677ec54c933d4c0241befb94389919fe16e5728dde115982ab99"
+  }
+}

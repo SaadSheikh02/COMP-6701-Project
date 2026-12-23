@@ -1,0 +1,14 @@
+{
+  "copied_files": 610,
+  "copied_bytes": 325857386,
+  "every_copy_SHA256_verified": true,
+  "originals_preserved": true,
+  "excluded": [
+    "Datasets",
+    "Feature arrays/caches",
+    "Training checkpoints",
+    "Runtime source copies",
+    "LaTeX build intermediates"
+  ],
+  "source_directory": "COMP-6701-Project-main/experiments"
+}
