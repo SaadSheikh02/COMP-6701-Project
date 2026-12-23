@@ -356,9 +356,6 @@ rand_cam = F.interpolate(torch.rand(len(X), 1, 7, 7), size=X.shape[-2:], mode="b
 p_cam = occlude_and_score(X, top_frac_mask(true_cam, opt.occlusion_frac))
 p_rand = occlude_and_score(X, top_frac_mask(rand_cam, opt.occlusion_frac))
 
-m = top_frac_mask(true_cam, opt.occlusion_frac)
-print(m.float().mean(dim=(1, 2))) 
-
 def summarise(p_real_vec):
     pred = p_real_vec >= 0.5
     acc = (pred == IS_REAL).float().mean().item()
